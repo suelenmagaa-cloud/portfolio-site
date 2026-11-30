@@ -1,22 +1,43 @@
 {
  "page": {
-  "title": ["Media", "Mídia"],
-  "lead": ["Design beyond the screen.", "Design além da tela."],
+  "title": [
+   "Media",
+   "Mídia"
+  ],
+  "lead": [
+   "Design beyond the screen.",
+   "Design além da tela."
+  ],
   "intro": [
    "Video, presentations and printed pieces: work where narrative, motion and material matter as much as layout.",
    "Vídeos, apresentações e peças impressas: trabalhos em que narrativa, movimento e material pesam tanto quanto o layout."
   ],
-  "watch": ["Watch on YouTube", "Ver no YouTube"],
-  "draft": ["Draft · not published", "Rascunho · não publicado"]
+  "watch": [
+   "Watch on YouTube",
+   "Ver no YouTube"
+  ],
+  "draft": [
+   "Draft · not published",
+   "Rascunho · não publicado"
+  ]
  },
  "items": [
   {
    "id": "unifesp-videos",
-   "kind": ["Video · Education", "Vídeo · Educação"],
-   "name": ["Distance education videos", "Vídeos de educação a distância"],
+   "kind": [
+    "Video · Education",
+    "Vídeo · Educação"
+   ],
+   "name": [
+    "Distance education videos",
+    "Vídeos de educação a distância"
+   ],
    "client": "UAB Unifesp",
    "year": "2019",
-   "count": ["11 videos", "11 vídeos"],
+   "count": [
+    "11 videos",
+    "11 vídeos"
+   ],
    "text": [
     "{{Your role in these videos: illustration, graphic design, motion, script?}}",
     "{{Seu papel nesses vídeos: ilustração, design gráfico, motion, roteiro?}}"
@@ -26,33 +47,82 @@
   {
    "id": "presentation",
    "draft": true,
-   "kind": ["Presentation", "Apresentação"],
-   "name": ["{{Presentation title}}", "{{Título da apresentação}}"],
-   "text": ["{{Who it was for and what you did}}", "{{Para quem foi e o que você fez}}"]
+   "kind": [
+    "Presentation",
+    "Apresentação"
+   ],
+   "name": [
+    "{{Presentation title}}",
+    "{{Título da apresentação}}"
+   ],
+   "text": [
+    "{{Who it was for and what you did}}",
+    "{{Para quem foi e o que você fez}}"
+   ]
   },
   {
    "id": "wedding-album",
    "draft": true,
-   "kind": ["Print · Editorial", "Impresso · Editorial"],
-   "name": ["Wedding album", "Álbum de casamento"],
-   "text": ["{{Context, format and your decisions}}", "{{Contexto, formato e suas decisões}}"]
+   "kind": [
+    "Print · Editorial",
+    "Impresso · Editorial"
+   ],
+   "name": [
+    "Wedding album",
+    "Álbum de casamento"
+   ],
+   "text": [
+    "{{Context, format and your decisions}}",
+    "{{Contexto, formato e suas decisões}}"
+   ]
   },
   {
    "id": "brenda-card",
    "draft": true,
-   "kind": ["Print · Phygital · AI", "Impresso · Phygital · IA"],
-   "name": ["“Brenda faz tudo”: birthday card", "“Brenda faz tudo”: cartão de aniversário"],
+   "kind": [
+    "Print · Phygital · AI",
+    "Impresso · Phygital · IA"
+   ],
+   "name": [
+    "“Brenda faz tudo”: birthday card",
+    "“Brenda faz tudo”: cartão de aniversário"
+   ],
    "text": [
-    "A 23rd-birthday card designed as a collector's doll box: the front shows the character, the back lists her “skills” and accessories, and a sheet of die-cut stickers comes with it. The QR code on the back opens an AI-generated video. {{AI tool used and which decisions were yours}}",
-    "Cartão de 23 anos pensado como caixa de boneca de colecionador: a frente mostra a personagem, o verso lista os “talentos” e acessórios dela, e uma cartela de adesivos recortados acompanha o cartão. O QR code do verso abre um vídeo feito com IA. {{Ferramenta de IA usada e quais decisões foram suas}}"
+    "Brenda once said she does EVERYTHING at work (and she really does). That became the concept: a 23rd-birthday card styled as a “careers” fashion-doll box, starring Brenda, a designer who loves art and her cat, Ghost. The front shows the character; the back lists her “skills” and accessories; a sheet of die-cut stickers comes with it, and the QR code on the back opens a video. I generated the images and video with AI, since I didn't have Photoshop at the time, and did all the finishing in Affinity.",
+    "Um dia a Brenda falou que fazia de TUDO no trabalho (e faz mesmo). Daí veio o conceito: um cartão de 23 anos inspirado nas caixas de boneca “profissões”, com a Brenda como protagonista, uma designer que gosta de arte e ama o gato Ghost. A frente mostra a personagem; o verso lista os “talentos” e acessórios dela; uma cartela de adesivos recortados acompanha o cartão, e o QR code do verso abre um vídeo. Gerei as imagens e o vídeo com IA, porque não tinha Photoshop na época, e fiz toda a finalização no Affinity."
    ],
    "images": [
-    ["brenda_front", ["Card front: the character in her room, with the birthday heart badge", "Frente do cartão: a personagem no quarto, com o selo de aniversário"]],
-    ["brenda_back", ["Card back: skills, accessories and the QR code", "Verso do cartão: talentos, acessórios e o QR code"]],
-    ["brenda_stickers", ["Sticker sheet: cat in a party hat, logo and heart badge", "Cartela de adesivos: gato de chapéu de festa, logo e selo de coração"]]
+    [
+     "brenda_front",
+     [
+      "Card front: the character in her room, with the birthday heart badge",
+      "Frente do cartão: a personagem no quarto, com o selo de aniversário"
+     ]
+    ],
+    [
+     "brenda_back",
+     [
+      "Card back: skills, accessories and the QR code",
+      "Verso do cartão: talentos, acessórios e o QR code"
+     ]
+    ],
+    [
+     "brenda_stickers",
+     [
+      "Sticker sheet: cat in a party hat, logo and heart badge",
+      "Cartela de adesivos: gato de chapéu de festa, logo e selo de coração"
+     ]
+    ]
    ],
    "video": "https://drive.google.com/file/d/18Mywe1lN8bv_WXUtBeawUp32fGivRuv1/view",
-   "video_label": ["Watch the QR video", "Ver o vídeo do QR"]
+   "video_label": [
+    "Watch the QR video",
+    "Ver o vídeo do QR"
+   ],
+   "note": [
+    "Personal, non-commercial piece made as a gift. Barbie and Mattel are trademarks of Mattel, Inc.; this card is an affectionate parody with no affiliation or endorsement.",
+    "Peça pessoal, sem fins comerciais, feita como presente. Barbie e Mattel são marcas registradas da Mattel, Inc.; este cartão é uma paródia afetiva, sem vínculo ou endosso da marca."
+   ]
   }
  ]
 }

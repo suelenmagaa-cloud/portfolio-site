@@ -598,6 +598,7 @@ MCSS = """body.md{background:#fff}.md .intro{display:none}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mg button{display:block;padding:0;border:1px solid var(--line);background:var(--soft);border-radius:12px;overflow:hidden;cursor:zoom-in;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .mg button:last-child:nth-child(odd){grid-column:1/-1}.mg img{display:block;width:100%;height:100%;object-fit:contain}.mg button:hover{transform:translateY(-2px)}.mg button:active{transform:scale(.98)}.mg button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.mg button{transition:none}}
+.mc .nt{font-size:.75rem;line-height:1.5;color:var(--navy);margin:24px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .mc.dr{border-style:dashed;border-color:var(--pink)}.mc.dr .mv{display:grid;place-items:center;font:600 .875rem Inter,sans-serif;color:var(--navy)}
 @media(max-width:860px){.mc{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px;border-radius:16px}.ml{margin-top:40px}}"""
 
@@ -619,7 +620,7 @@ def media(data, S, preview=False):
             mv = f'<div class="mv">{t(P["draft"])}</div>'; lk = ''
         meta = ' · '.join(x for x in (html.escape(it.get('client', '')), it.get('year', ''), t(it['count']) if it.get('count') else '') if x)
         cards += (f'<li class="mc{" dr" if it.get("draft") else ""}" id="{it["id"]}">{mv}<div><small>{t(it["kind"])}</small><h2>{t(it["name"])}</h2>'
-                  + (f'<p class="mm">{meta}</p>' if meta else '') + f'<p>{t(it["text"])}</p>{lk}</div></li>')
+                  + (f'<p class="mm">{meta}</p>' if meta else '') + f'<p>{t(it["text"])}</p>{lk}' + (f'<p class="nt">{t(it["note"])}</p>' if it.get('note') else '') + '</div></li>')
     page = shell('Suelen Magalhães — Media', head + menu + top + f'<ol class="ml">{cards}</ol>' + foot)
     js = ('<script>(function(){var dl=document.querySelector("body>dialog");if(!dl)return;var L=function(){return document.documentElement.dataset.lang||"en"};'
           'document.querySelectorAll(".mg button").forEach(function(b){b.addEventListener("click",function(){var i=b.querySelector("img"),d=dl.querySelector("img");d.src=i.src;d.alt=L()=="pt"?i.dataset.pt:i.alt;dl.showModal()})});'
