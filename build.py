@@ -596,7 +596,7 @@ MCSS = """body.md{background:#fff}.md .intro{display:none}
 .mc .lk{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 24px;border:1px solid var(--pink);border-radius:999px;color:var(--navy);font:600 .875rem Inter,sans-serif;text-decoration:none;transition:background .3s cubic-bezier(.22,1,.36,1)}
 .mc .lk:hover{background:var(--soft)}.mc .lk:active{transform:translateY(1px)}.mc .lk:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mg button{display:block;padding:0;border:1px solid var(--line);background:var(--soft);border-radius:12px;overflow:hidden;cursor:zoom-in;transition:transform .3s cubic-bezier(.22,1,.36,1)}
-.mg button:last-child:nth-child(odd){grid-column:1/-1}.mg img{display:block;width:100%;height:100%;object-fit:contain}.mg button:hover{transform:translateY(-2px)}.mg button:active{transform:scale(.98)}.mg button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.mg button:last-child:nth-child(odd),.mg button.w{grid-column:1/-1}.mg img{display:block;width:100%;height:100%;object-fit:contain}.mg button:hover{transform:translateY(-2px)}.mg button:active{transform:scale(.98)}.mg button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.mg button{transition:none}}
 .mc .nt{font-size:.75rem;line-height:1.5;color:var(--navy);margin:24px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .mc.dr{border-style:dashed;border-color:var(--pink)}.mc.dr .mv{display:grid;place-items:center;font:600 .875rem Inter,sans-serif;color:var(--navy)}
@@ -614,7 +614,7 @@ def media(data, S, preview=False):
             mv = f'<div class="mv"><iframe loading="lazy" title="{html.escape(it["name"][0])}" src="https://www.youtube-nocookie.com/embed/videoseries?list={pl}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
             lk = f'<a class="lk" href="https://www.youtube.com/playlist?list={pl}" target="_blank" rel="noopener">{t(P["watch"])}</a>'
         elif it.get('images'):
-            mv = '<div class="mg">' + ''.join(f'<button type="button" aria-label="{html.escape(a[0])}"><img loading="lazy" alt="{html.escape(a[0])}" data-pt="{html.escape(a[1])}" src="assets/media/{k}.webp"></button>' for k, a in it['images']) + '</div>'
+            mv = '<div class="mg">' + ''.join(f'<button type="button"' + (' class="w"' if len(x) > 2 and x[2] else '') + f' aria-label="{html.escape(a[0])}"><img loading="lazy" alt="{html.escape(a[0])}" data-pt="{html.escape(a[1])}" src="assets/media/{k}.webp"></button>' for x in it['images'] for k, a in [x[:2]]) + '</div>'
             lk = f'<a class="lk" href="{html.escape(it["video"])}" target="_blank" rel="noopener">{t(it["video_label"])}</a>' if it.get('video') else ''
         else:
             mv = f'<div class="mv">{t(P["draft"])}</div>'; lk = ''
