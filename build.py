@@ -1,4 +1,4 @@
-import json, html, re, shutil, subprocess, pathlib
+import json, html, os, re, shutil, subprocess, pathlib
 from PIL import Image
 R = pathlib.Path(__file__).parent
 D = R / 'dist'
@@ -83,7 +83,7 @@ def case(c, L, cs, n):
             f'<div class="car"><button class="ar l" aria-label="Previous / Anterior">&#8249;</button><div class="track" tabindex="0">{slides}</div><button class="ar r" aria-label="Next / Próximo">&#8250;</button></div><div class="dots"></div>'
             f'{figma(c, L)}<div class="nx">{nav}</div></article>')
 
-CSS = """:root{--ink:#14122b;--navy:#235070;--violet:#7c6cf6;--pink:#f28db1;--soft:#f3efff;--c:#27506f;
+CSS = """:root{--ink:#14122b;--navy:#235070;--violet:#7c6cf6;--pink:#f28db1;--soft:#f3efff;--line:#e0d9ff;--c:#27506f;
 --hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64l28 16v20M28 64L0 80v20' fill='none' stroke='%23fff' stroke-opacity='.1'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;overflow-x:hidden;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--navy);background:#fff}main{max-width:1080px;margin:auto;padding:16px;counter-reset:c}
 h2,h3{font-family:Outfit,Inter,system-ui,sans-serif}
@@ -194,7 +194,7 @@ else{addEventListener('scroll',mark,{passive:true});mark()}
 const dl=document.querySelector('dialog');
 document.addEventListener('click',e=>{if(e.target.matches('.g img,.im img')){dl.querySelector('img').src=e.target.src;dl.showModal()}else if(e.target===dl||e.target.closest('dialog'))dl.close()});"""
 
-PAGE = {1: 'index.html', 2: 'pharma.html', 3: 'health.html', 4: 'brands.html', 6: 'ia.html', 7: 'about.html'}
+PAGE = {1: 'index.html', 2: 'pharma.html', 3: 'health.html', 4: 'brands.html', 6: 'ia.html', 7: 'about.html', 8: 'media.html'}
 
 def chrome(S, cur):
     cur = PAGE.get(cur, cur)
@@ -586,6 +586,37 @@ def brands_novo(data, S):
     return page.replace('</body>', js + '</body>', 1)
 
 
+MCSS = """body.md{background:#fff}.md .intro{display:none}
+.ml{margin:64px 4px 0;padding:0;list-style:none;display:grid;gap:32px}
+.mc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:center;border:1px solid var(--line);border-radius:24px;padding:32px;background:#fff}
+.mc .mv{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--soft)}.mc .mv iframe{width:100%;height:100%;border:0;display:block}
+.mc small{display:inline-block;border:1px solid var(--pink);border-radius:999px;padding:4px 16px;font:600 .75rem Inter,sans-serif;letter-spacing:.06em;color:var(--navy)}
+.mc h2{font:700 1.875rem/1.1 Outfit,sans-serif;letter-spacing:-.02em;color:var(--ink);margin:16px 0 8px;text-wrap:balance}
+.mc .mm{font:600 .875rem Inter,sans-serif;color:var(--navy);margin:0 0 16px}.mc p{font-size:1rem;line-height:1.55;color:var(--ink);margin:0 0 24px;text-wrap:pretty}
+.mc .lk{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 24px;border:1px solid var(--pink);border-radius:999px;color:var(--navy);font:600 .875rem Inter,sans-serif;text-decoration:none;transition:background .3s cubic-bezier(.22,1,.36,1)}
+.mc .lk:hover{background:var(--soft)}.mc .lk:active{transform:translateY(1px)}.mc .lk:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+.mc.dr{border-style:dashed;border-color:var(--pink)}.mc.dr .mv{display:grid;place-items:center;font:600 .875rem Inter,sans-serif;color:var(--navy)}
+@media(max-width:860px){.mc{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px;border-radius:16px}.ml{margin-top:40px}}"""
+
+def media(data, S, preview=False):
+    P = data['page']
+    head, menu, foot = chrome(S, 8)
+    top = f'<section class="bt"><h1>{t(P["title"])}</h1><div class="br"><p class="ld">{t(P["lead"])}</p><p>{t(P["intro"])}</p></div></section>'
+    cards = ''
+    for it in data['items']:
+        if it.get('draft') and not preview: continue
+        if it.get('playlist'):
+            pl = html.escape(it['playlist'])
+            mv = f'<div class="mv"><iframe loading="lazy" title="{html.escape(it["name"][0])}" src="https://www.youtube-nocookie.com/embed/videoseries?list={pl}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+            lk = f'<a class="lk" href="https://www.youtube.com/playlist?list={pl}" target="_blank" rel="noopener">{t(P["watch"])}</a>'
+        else:
+            mv = f'<div class="mv">{t(P["draft"])}</div>'; lk = ''
+        meta = ' · '.join(x for x in (html.escape(it.get('client', '')), it.get('year', ''), t(it['count']) if it.get('count') else '') if x)
+        cards += (f'<li class="mc{" dr" if it.get("draft") else ""}" id="{it["id"]}">{mv}<div><small>{t(it["kind"])}</small><h2>{t(it["name"])}</h2>'
+                  + (f'<p class="mm">{meta}</p>' if meta else '') + f'<p>{t(it["text"])}</p>{lk}</div></li>')
+    page = shell('Suelen Magalhães — Media', head + menu + top + f'<ol class="ml">{cards}</ol>' + foot)
+    return page.replace('</style>', BCSS + MCSS + '</style>', 1).replace('<body>', '<body class="md">', 1)
+
 ACSS = """body.ab{background:#fff}.ab .intro{display:none}.ab footer .ft{display:none}.ab footer .bandbar{display:none}.ab footer .fl a{display:none}.ab footer .fl{justify-content:center}
 .at{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px clamp(28px,6vw,72px);align-items:end;margin:44px 4px 0}
 .at small{display:inline-block;border:1px solid var(--pink);border-radius:999px;padding:3px 16px;font:600 .75rem Inter,sans-serif;letter-spacing:.06em;color:var(--navy)}
@@ -841,6 +872,9 @@ def main():
     ij = R / 'content' / 'ia.json'
     if ij.exists():
         (D / 'ia.html').write_text(ia(json.loads(ij.read_text('utf-8')), S), 'utf-8')
+    mj = R / 'content' / 'media.json'
+    if mj.exists():
+        (D / 'media.html').write_text(media(json.loads(mj.read_text('utf-8')), S, os.environ.get('PREVIEW') == '1'), 'utf-8')
     shutil.copytree(R / 'assets', D / 'assets')
     extras(S)
 

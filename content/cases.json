@@ -449,6 +449,11 @@
     "brands.html"
    ],
    [
+    "MEDIA",
+    "MÍDIA",
+    "media.html"
+   ],
+   [
     "ABOUT",
     "SOBRE",
     "about.html"
@@ -476,7 +481,8 @@
    "health": "health.html",
    "brands": "brands.html",
    "about": "about.html",
-   "ia-design": "ia.html"
+   "ia-design": "ia.html",
+   "videos": "media.html"
   }
  }
 }

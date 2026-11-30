@@ -1,0 +1,51 @@
+{
+ "page": {
+  "title": ["Media", "Mídia"],
+  "lead": ["Design beyond the screen.", "Design além da tela."],
+  "intro": [
+   "Video, presentations and printed pieces: work where narrative, motion and material matter as much as layout.",
+   "Vídeos, apresentações e peças impressas: trabalhos em que narrativa, movimento e material pesam tanto quanto o layout."
+  ],
+  "watch": ["Watch on YouTube", "Ver no YouTube"],
+  "draft": ["Draft · not published", "Rascunho · não publicado"]
+ },
+ "items": [
+  {
+   "id": "unifesp-videos",
+   "kind": ["Video · Education", "Vídeo · Educação"],
+   "name": ["Distance education videos", "Vídeos de educação a distância"],
+   "client": "UAB Unifesp",
+   "year": "2019",
+   "count": ["11 videos", "11 vídeos"],
+   "text": [
+    "{{Your role in these videos: illustration, graphic design, motion, script?}}",
+    "{{Seu papel nesses vídeos: ilustração, design gráfico, motion, roteiro?}}"
+   ],
+   "playlist": "PLVA3W1K73hoMCqboxbiBXY6fDJZr6ts-g"
+  },
+  {
+   "id": "presentation",
+   "draft": true,
+   "kind": ["Presentation", "Apresentação"],
+   "name": ["{{Presentation title}}", "{{Título da apresentação}}"],
+   "text": ["{{Who it was for and what you did}}", "{{Para quem foi e o que você fez}}"]
+  },
+  {
+   "id": "wedding-album",
+   "draft": true,
+   "kind": ["Print · Editorial", "Impresso · Editorial"],
+   "name": ["Wedding album", "Álbum de casamento"],
+   "text": ["{{Context, format and your decisions}}", "{{Contexto, formato e suas decisões}}"]
+  },
+  {
+   "id": "brenda-card",
+   "draft": true,
+   "kind": ["Print · Phygital · AI", "Impresso · Phygital · IA"],
+   "name": ["Birthday card with stickers and QR", "Cartão de aniversário com adesivos e QR"],
+   "text": [
+    "{{Stickers + QR code leading to an AI-generated video. Tool used and what was your decision}}",
+    "{{Adesivos + QR code que leva a um vídeo feito com IA. Ferramenta usada e o que foi decisão sua}}"
+   ]
+  }
+ ]
+}
