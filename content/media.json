@@ -41,11 +41,18 @@
    "id": "brenda-card",
    "draft": true,
    "kind": ["Print · Phygital · AI", "Impresso · Phygital · IA"],
-   "name": ["Birthday card with stickers and QR", "Cartão de aniversário com adesivos e QR"],
+   "name": ["“Brenda faz tudo”: birthday card", "“Brenda faz tudo”: cartão de aniversário"],
    "text": [
-    "{{Stickers + QR code leading to an AI-generated video. Tool used and what was your decision}}",
-    "{{Adesivos + QR code que leva a um vídeo feito com IA. Ferramenta usada e o que foi decisão sua}}"
-   ]
+    "A 23rd-birthday card designed as a collector's doll box: the front shows the character, the back lists her “skills” and accessories, and a sheet of die-cut stickers comes with it. The QR code on the back opens an AI-generated video. {{AI tool used and which decisions were yours}}",
+    "Cartão de 23 anos pensado como caixa de boneca de colecionador: a frente mostra a personagem, o verso lista os “talentos” e acessórios dela, e uma cartela de adesivos recortados acompanha o cartão. O QR code do verso abre um vídeo feito com IA. {{Ferramenta de IA usada e quais decisões foram suas}}"
+   ],
+   "images": [
+    ["brenda_front", ["Card front: the character in her room, with the birthday heart badge", "Frente do cartão: a personagem no quarto, com o selo de aniversário"]],
+    ["brenda_back", ["Card back: skills, accessories and the QR code", "Verso do cartão: talentos, acessórios e o QR code"]],
+    ["brenda_stickers", ["Sticker sheet: cat in a party hat, logo and heart badge", "Cartela de adesivos: gato de chapéu de festa, logo e selo de coração"]]
+   ],
+   "video": "https://drive.google.com/file/d/18Mywe1lN8bv_WXUtBeawUp32fGivRuv1/view",
+   "video_label": ["Watch the QR video", "Ver o vídeo do QR"]
   }
  ]
 }

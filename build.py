@@ -595,6 +595,9 @@ MCSS = """body.md{background:#fff}.md .intro{display:none}
 .mc .mm{font:600 .875rem Inter,sans-serif;color:var(--navy);margin:0 0 16px}.mc p{font-size:1rem;line-height:1.55;color:var(--ink);margin:0 0 24px;text-wrap:pretty}
 .mc .lk{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 24px;border:1px solid var(--pink);border-radius:999px;color:var(--navy);font:600 .875rem Inter,sans-serif;text-decoration:none;transition:background .3s cubic-bezier(.22,1,.36,1)}
 .mc .lk:hover{background:var(--soft)}.mc .lk:active{transform:translateY(1px)}.mc .lk:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mg button{display:block;padding:0;border:1px solid var(--line);background:var(--soft);border-radius:12px;overflow:hidden;cursor:zoom-in;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.mg button:last-child:nth-child(odd){grid-column:1/-1}.mg img{display:block;width:100%;height:100%;object-fit:contain}.mg button:hover{transform:translateY(-2px)}.mg button:active{transform:scale(.98)}.mg button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.mg button{transition:none}}
 .mc.dr{border-style:dashed;border-color:var(--pink)}.mc.dr .mv{display:grid;place-items:center;font:600 .875rem Inter,sans-serif;color:var(--navy)}
 @media(max-width:860px){.mc{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px;border-radius:16px}.ml{margin-top:40px}}"""
 
@@ -609,13 +612,20 @@ def media(data, S, preview=False):
             pl = html.escape(it['playlist'])
             mv = f'<div class="mv"><iframe loading="lazy" title="{html.escape(it["name"][0])}" src="https://www.youtube-nocookie.com/embed/videoseries?list={pl}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
             lk = f'<a class="lk" href="https://www.youtube.com/playlist?list={pl}" target="_blank" rel="noopener">{t(P["watch"])}</a>'
+        elif it.get('images'):
+            mv = '<div class="mg">' + ''.join(f'<button type="button" aria-label="{html.escape(a[0])}"><img loading="lazy" alt="{html.escape(a[0])}" data-pt="{html.escape(a[1])}" src="assets/media/{k}.webp"></button>' for k, a in it['images']) + '</div>'
+            lk = f'<a class="lk" href="{html.escape(it["video"])}" target="_blank" rel="noopener">{t(it["video_label"])}</a>' if it.get('video') else ''
         else:
             mv = f'<div class="mv">{t(P["draft"])}</div>'; lk = ''
         meta = ' · '.join(x for x in (html.escape(it.get('client', '')), it.get('year', ''), t(it['count']) if it.get('count') else '') if x)
         cards += (f'<li class="mc{" dr" if it.get("draft") else ""}" id="{it["id"]}">{mv}<div><small>{t(it["kind"])}</small><h2>{t(it["name"])}</h2>'
                   + (f'<p class="mm">{meta}</p>' if meta else '') + f'<p>{t(it["text"])}</p>{lk}</div></li>')
     page = shell('Suelen Magalhães — Media', head + menu + top + f'<ol class="ml">{cards}</ol>' + foot)
-    return page.replace('</style>', BCSS + MCSS + '</style>', 1).replace('<body>', '<body class="md">', 1)
+    js = ('<script>(function(){var dl=document.querySelector("body>dialog");if(!dl)return;var L=function(){return document.documentElement.dataset.lang||"en"};'
+          'document.querySelectorAll(".mg button").forEach(function(b){b.addEventListener("click",function(){var i=b.querySelector("img"),d=dl.querySelector("img");d.src=i.src;d.alt=L()=="pt"?i.dataset.pt:i.alt;dl.showModal()})});'
+          'dl.addEventListener("click",function(){dl.close()})})()</script>')
+    page = page.replace('</style>', BCSS + MCSS + '</style>', 1).replace('<body>', '<body class="md">', 1)
+    return page.replace('</body>', js + '</body>', 1)
 
 ACSS = """body.ab{background:#fff}.ab .intro{display:none}.ab footer .ft{display:none}.ab footer .bandbar{display:none}.ab footer .fl a{display:none}.ab footer .fl{justify-content:center}
 .at{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px clamp(28px,6vw,72px);align-items:end;margin:44px 4px 0}
