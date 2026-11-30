@@ -145,6 +145,14 @@
    ],
    "images": [
     [
+     "victoria_mockup",
+     [
+      "Mockup: the open card with the closed card on top and the six cards in a half-moon spread",
+      "Mockup: o cartão aberto com o fechado por cima e as seis cartas em meia-lua"
+     ],
+     true
+    ],
+    [
      "victoria_outside",
      [
       "Outside of the card: message on the back, Vic as a fortune teller on the front",
