@@ -140,22 +140,6 @@
    ]
   },
   {
-   "id": "presentation",
-   "draft": true,
-   "kind": [
-    "Presentation",
-    "Apresentação"
-   ],
-   "name": [
-    "{{Presentation title}}",
-    "{{Título da apresentação}}"
-   ],
-   "text": [
-    "{{Who it was for and what you did}}",
-    "{{Para quem foi e o que você fez}}"
-   ]
-  },
-  {
    "id": "brenda-card",
    "draft": true,
    "kind": [
@@ -307,6 +291,72 @@
       "Spread with two stacked photos and the kiss",
       "Dupla com duas fotos empilhadas e o beijo"
      ]
+    ]
+   ]
+  },
+  {
+   "id": "ppt-gestao-tempo",
+   "draft": true,
+   "kind": [
+    "Presentation",
+    "Apresentação"
+   ],
+   "name": [
+    "Time Management",
+    "Gestão do Tempo"
+   ],
+   "count": [
+    "34 slides",
+    "34 slides"
+   ],
+   "text": [
+    "{{Who it was for and what you did}}",
+    "{{Para quem foi e o que você fez}}"
+   ],
+   "images": [
+    [
+     "ppt_01",
+     [
+      "Cover slide",
+      "Capa da apresentação"
+     ],
+     true
+    ],
+    [
+     "ppt_13",
+     [
+      "Slide on planning and organization, with icon and bullet list",
+      "Slide sobre planejamento e organização, com ícone e tópicos"
+     ]
+    ],
+    [
+     "ppt_26",
+     [
+      "Eisenhower matrix slide",
+      "Slide da matriz de Eisenhower"
+     ]
+    ],
+    [
+     "ppt_06",
+     [
+      "Slide simplifying task management into four steps",
+      "Slide que resume a gestão das demandas em quatro passos"
+     ]
+    ],
+    [
+     "ppt_15",
+     [
+      "Quote slide",
+      "Slide de citação"
+     ]
+    ],
+    [
+     "ppt_19",
+     [
+      "Action plan section slide",
+      "Slide da seção Plano de Ação"
+     ],
+     true
     ]
    ]
   }
