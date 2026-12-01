@@ -19,6 +19,40 @@
   "draft": [
    "Draft · not published",
    "Rascunho · não publicado"
+  ],
+  "filters": [
+   [
+    "all",
+    [
+     "All",
+     "Todos"
+    ]
+   ],
+   [
+    "video",
+    [
+     "Video",
+     "Vídeo"
+    ]
+   ],
+   [
+    "print",
+    [
+     "Print",
+     "Impresso"
+    ]
+   ],
+   [
+    "deck",
+    [
+     "Presentation",
+     "Apresentação"
+    ]
+   ]
+  ],
+  "filter_label": [
+   "Filter by type",
+   "Filtrar por tipo"
   ]
  },
  "items": [
@@ -121,6 +155,12 @@
      ],
      "pos": 1
     }
+   ],
+   "cat": "video",
+   "cover": "yt:sQF63aoLTcA",
+   "short": [
+    "Unifesp videos",
+    "Vídeos da Unifesp"
    ]
   },
   {
@@ -137,6 +177,12 @@
    "text": [
     "Personal project. Everything here is mine: I made the brigadeiro, wrote the script, shot it all with my own camera and edited it, cutting a stock music track to the rhythm of the video.",
     "Projeto pessoal. Tudo aqui é meu: fiz o brigadeiro, escrevi o roteiro, gravei tudo com a minha câmera e editei, ajustando uma trilha de banco de músicas ao ritmo do vídeo."
+   ],
+   "cat": "video",
+   "cover": "yt:JWKXhhwG0RY",
+   "short": [
+    "Brigadeiro",
+    "Brigadeiro"
    ]
   },
   {
@@ -185,6 +231,12 @@
    "note": [
     "Personal, non-commercial piece made as a gift. Barbie and Mattel are trademarks of Mattel, Inc.; this card is an affectionate parody with no affiliation or endorsement.",
     "Peça pessoal, sem fins comerciais, feita como presente. Barbie e Mattel são marcas registradas da Mattel, Inc.; este cartão é uma paródia afetiva, sem vínculo ou endosso da marca."
+   ],
+   "cat": "print",
+   "cover": "brenda_front",
+   "short": [
+    "Brenda faz tudo",
+    "Brenda faz tudo"
    ]
   },
   {
@@ -236,6 +288,12 @@
      ],
      true
     ]
+   ],
+   "cat": "print",
+   "cover": "victoria_mockup",
+   "short": [
+    "Birthday tarot",
+    "Tarô de aniversário"
    ]
   },
   {
@@ -292,6 +350,12 @@
       "Dupla com duas fotos empilhadas e o beijo"
      ]
     ]
+   ],
+   "cat": "print",
+   "cover": "album_hero",
+   "short": [
+    "Golden anniversary",
+    "Bodas de ouro"
    ]
   },
   {
@@ -362,6 +426,12 @@
    "note": [
     "Cover and the slide with Márcia: images generated with AI. The client's logo on the cover was replaced with a placeholder.",
     "Capa e slide da Márcia: imagens geradas com IA. Na capa, a logo do cliente foi trocada por um placeholder."
+   ],
+   "cat": "deck",
+   "cover": "ppt_03",
+   "short": [
+    "Time Management",
+    "Gestão do Tempo"
    ]
   }
  ]

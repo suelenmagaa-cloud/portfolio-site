@@ -603,6 +603,25 @@ MCSS = """body.md{background:#fff}.md .intro{display:none}
 .vl button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:44px;padding:12px 0;background:none;border:0;cursor:pointer;text-align:left;font:600 1rem Inter,sans-serif;color:var(--navy)}
 .vl button span{font-weight:400;font-size:.875rem;font-variant-numeric:tabular-nums}.vl button[aria-pressed=true] b{color:var(--ink);box-shadow:inset 0 -2px var(--pink)}
 .vl button:hover b{color:var(--ink)}.vl button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}.vl p{margin:0 0 16px;font-size:.875rem;line-height:1.55}
+.mx{margin:56px 4px 0}.mf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.mf button{min-height:44px;padding:8px 20px;border:1px solid var(--pink);border-radius:999px;background:#fff;color:var(--navy);font:600 .875rem Inter,sans-serif;cursor:pointer;transition:background .3s cubic-bezier(.22,1,.36,1),color .3s}
+.mf button:hover{background:var(--soft)}.mf button:active{transform:translateY(1px)}.mf button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.mf button[aria-pressed=true]{background:linear-gradient(90deg,#1c1140 0%,#235070 62%,#f28db1 190%);color:#fff;border-color:transparent}
+.ms{display:flex;gap:12px;height:clamp(320px,40vw,440px);margin:0;padding:0;list-style:none}
+.ms li{flex:1 1 0;min-width:0;transition:flex .7s cubic-bezier(.22,1,.36,1)}.ms li.on{flex:5 1 0}.ms li[hidden]{display:none}
+.ms button{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:24px;overflow:hidden;cursor:pointer;background:#1c1140 center/cover no-repeat;color:#fff;text-align:left}
+.ms button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,17,64,.25) 0%,rgba(28,17,64,.55) 55%,rgba(28,17,64,.9) 100%);transition:opacity .5s}
+.ms li.on button::after{background:linear-gradient(180deg,rgba(28,17,64,0) 45%,rgba(28,17,64,.85) 100%)}
+.ms .vt{position:absolute;z-index:1;left:16px;bottom:24px;writing-mode:vertical-rl;transform:rotate(180deg);font:600 1rem Outfit,sans-serif;font-style:normal;white-space:nowrap;max-height:calc(100% - 48px);overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
+.ms .ex{position:absolute;z-index:1;left:32px;right:32px;bottom:28px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .6s cubic-bezier(.22,1,.36,1)}
+.ms .ex small{display:inline-block;border:1px solid var(--pink);border-radius:999px;padding:4px 12px;font:600 .75rem Inter,sans-serif;letter-spacing:.06em;color:#fff;background:rgba(28,17,64,.4)}
+.ms .ex b{display:block;margin-top:12px;font:700 clamp(1.5rem,2.6vw,2.25rem)/1.1 Outfit,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.ms li.on .vt{opacity:0}.ms li.on .ex{opacity:1;transform:none;transition-delay:.25s}
+.ms button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}.ms li:not(.on) button:hover::after{opacity:.75}
+.ml{margin-top:32px}.ml>li{display:none}.ml>li.on{display:grid}
+@media(prefers-reduced-motion:reduce){.ms li,.ms .ex,.ms .vt,.ms button::after{transition:none}}
+@media(max-width:700px){.ms{flex-direction:column;height:auto;gap:8px}.ms li{flex:none;height:64px;transition:height .6s cubic-bezier(.22,1,.36,1)}.ms li.on{flex:none;height:240px}
+.ms button{border-radius:16px}.ms .vt{writing-mode:horizontal-tb;transform:none;left:20px;bottom:auto;top:50%;margin-top:-.6em;max-width:calc(100% - 40px);text-overflow:ellipsis}.ms .ex{left:20px;right:20px;bottom:20px}.mx{margin-top:40px}}
 .mc.dr{border-style:dashed;border-color:var(--pink)}.mc.dr .mv{display:grid;place-items:center;font:600 .875rem Inter,sans-serif;color:var(--navy)}
 @media(max-width:860px){.mc{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px;border-radius:16px}.ml{margin-top:40px}}"""
 
@@ -611,8 +630,16 @@ def media(data, S, preview=False):
     head, menu, foot = chrome(S, 8)
     top = f'<section class="bt"><h1>{t(P["title"])}</h1><div class="br"><p class="ld">{t(P["lead"])}</p><p>{t(P["intro"])}</p></div></section>'
     cards = ''
-    for it in data['items']:
-        if it.get('draft') and not preview: continue
+    vis = [it for it in data['items'] if preview or not it.get('draft')]
+    def cov(it):
+        c = it.get('cover', '')
+        return f'https://i.ytimg.com/vi/{c[3:]}/hqdefault.jpg' if c.startswith('yt:') else f'assets/media/{c}.webp'
+    cats = {it.get('cat') for it in vis}
+    flt = ''.join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t(l)}</button>' for k, l in P['filters'] if k == 'all' or k in cats)
+    strips = ''.join(f'<li data-cat="{it.get("cat", "")}"{" class=on" if n == 0 else ""}><button type="button" data-id="{it["id"]}" aria-controls="{it["id"]}" aria-pressed="{"true" if n == 0 else "false"}" style="background-image:url({html.escape(cov(it))})">'
+                     f'<i class="vt">{t(it.get("short", it["name"]))}</i><span class="ex"><small>{t(it["kind"])}</small><b>{t(it["name"])}</b></span></button></li>' for n, it in enumerate(vis))
+    nav = f'<section class="mx"><div class="mf" role="group" aria-label="{html.escape(P["filter_label"][0])}">{flt}</div><ol class="ms">{strips}</ol></section>'
+    for n, it in enumerate(vis):
         if it.get('playlist'):
             pl = html.escape(it['playlist'])
             vs = it.get('videos', [])
@@ -630,15 +657,23 @@ def media(data, S, preview=False):
         else:
             mv = f'<div class="mv">{t(P["draft"])}</div>'; lk = ''
         meta = ' · '.join(x for x in (html.escape(it.get('client', '')), it.get('year', ''), t(it['count']) if it.get('count') else '') if x)
-        cards += (f'<li class="mc{" dr" if it.get("draft") else ""}" id="{it["id"]}">{mv}<div><small>{t(it["kind"])}</small><h2>{t(it["name"])}</h2>'
+        cards += (f'<li class="mc{" dr" if it.get("draft") else ""}{" on" if n == 0 else ""}" id="{it["id"]}" data-cat="{it.get("cat", "")}">{mv}<div><small>{t(it["kind"])}</small><h2>{t(it["name"])}</h2>'
                   + (f'<p class="mm">{meta}</p>' if meta else '') + f'<p>{t(it["text"])}</p>{lk}' + (f'<p class="nt">{t(it["note"])}</p>' if it.get('note') else '') + '</div></li>')
-    page = shell('Suelen Magalhães — Media', head + menu + top + f'<ol class="ml">{cards}</ol>' + foot)
+    page = shell('Suelen Magalhães — Media', head + menu + top + nav + f'<ol class="ml" aria-live="polite">{cards}</ol>' + foot)
     js = ('<script>(function(){var dl=document.querySelector("body>dialog");if(!dl)return;var L=function(){return document.documentElement.dataset.lang||"en"};'
           'document.querySelectorAll(".mg button").forEach(function(b){b.addEventListener("click",function(){var i=b.querySelector("img"),d=dl.querySelector("img");d.src=i.src;d.alt=L()=="pt"?i.dataset.pt:i.alt;dl.showModal()})});'
           'dl.addEventListener("click",function(){dl.close()})})();'
           '(function(){document.querySelectorAll(".vl").forEach(function(l){var c=l.closest(".mc"),f=c.querySelector("iframe");l.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){'
           'l.querySelectorAll("li").forEach(function(li){var o=li.contains(b);li.querySelector("button").setAttribute("aria-pressed",o);li.querySelector("p").hidden=!o});'
-          'if(b.dataset.v)f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.v+"?autoplay=1";try{ping()}catch(e){}})})})})()</script>')
+          'if(b.dataset.v)f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.v+"?autoplay=1";try{ping()}catch(e){}})})})})();'
+          '(function(){var S=[].slice.call(document.querySelectorAll(".ms li")),C=[].slice.call(document.querySelectorAll(".ml>li")),F=[].slice.call(document.querySelectorAll(".mf button"));'
+          'function pick(id){S.forEach(function(li){var o=li.querySelector("button").dataset.id===id;li.classList.toggle("on",o);li.querySelector("button").setAttribute("aria-pressed",o)});'
+          'C.forEach(function(c){var o=c.id===id;if(!o&&c.classList.contains("on")){var f=c.querySelector("iframe");if(f)f.src=f.src}c.classList.toggle("on",o)});try{ping()}catch(e){}}'
+          'S.forEach(function(li){li.querySelector("button").addEventListener("click",function(){pick(this.dataset.id);'
+          'if(matchMedia("(max-width:700px)").matches&&!document.documentElement.dataset.embed){var c=document.getElementById(this.dataset.id);setTimeout(function(){c.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})},350)}})});'
+          'F.forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.f;F.forEach(function(x){x.setAttribute("aria-pressed",x===b)});var first=null;'
+          'S.forEach(function(li){var v=k==="all"||li.dataset.cat===k;li.hidden=!v;if(v&&!first)first=li});'
+          'var cur=S.filter(function(li){return li.classList.contains("on")&&!li.hidden})[0];pick((cur||first).querySelector("button").dataset.id)})})})()</script>')
     page = page.replace('</style>', BCSS + MCSS + '</style>', 1).replace('<body>', '<body class="md">', 1)
     return page.replace('</body>', js + '</body>', 1)
 
