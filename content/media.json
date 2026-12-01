@@ -125,19 +125,18 @@
   },
   {
    "id": "brigadeiro-video",
-   "draft": true,
    "youtube": "JWKXhhwG0RY",
    "kind": [
     "Video · End-to-end production",
     "Vídeo · Produção completa"
    ],
    "name": [
-    "{{Video title}}",
-    "{{Título do vídeo}}"
+    "Brigadeiro",
+    "Brigadeiro"
    ],
    "text": [
-    "{{What the video is for and when it was made}} Everything here is mine: I made the brigadeiro, wrote the script, shot it all with my own camera, edited it and {{took care of the music}}.",
-    "{{Para que foi o vídeo e quando foi feito}} Tudo aqui é meu: fiz o brigadeiro, escrevi o roteiro, gravei tudo com a minha câmera, editei e {{cuidei da música}}."
+    "Personal project. Everything here is mine: I made the brigadeiro, wrote the script, shot it all with my own camera and edited it, cutting a stock music track to the rhythm of the video.",
+    "Projeto pessoal. Tudo aqui é meu: fiz o brigadeiro, escrevi o roteiro, gravei tudo com a minha câmera e editei, ajustando uma trilha de banco de músicas ao ritmo do vídeo."
    ]
   },
   {
