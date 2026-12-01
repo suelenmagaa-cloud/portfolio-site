@@ -39,10 +39,24 @@
     "11 vídeos"
    ],
    "text": [
-    "{{Your role in these videos: illustration, graphic design, motion, script?}}",
-    "{{Seu papel nesses vídeos: ilustração, design gráfico, motion, roteiro?}}"
+    "A video series by UAB Unifesp on distance education. Choose a video to see what I did in each one.",
+    "Série de vídeos da UAB Unifesp sobre educação a distância. Escolha um vídeo para ver o que eu fiz em cada um."
    ],
-   "playlist": "PLVA3W1K73hoMCqboxbiBXY6fDJZr6ts-g"
+   "playlist": "PLVA3W1K73hoMCqboxbiBXY6fDJZr6ts-g",
+   "videos": [
+    {
+     "id": "Psh8RleHIrs",
+     "title": [
+      "Distance Education at Unifesp",
+      "Educação a Distância na Unifesp"
+     ],
+     "dur": "2:08",
+     "text": [
+      "Introduces distance education at Unifesp and teaches students how to study remotely. Made later in the series, it brings a bit of everything together: the hands I created for the series, from concept through development to production, and even footage of the team.",
+      "Apresenta a EaD da Unifesp e ensina a estudar a distância. Como foi feito mais para a frente, reúne um pouco de tudo da série: as mãozinhas que eu criei, da concepção ao desenvolvimento e à produção, e até imagens da equipe."
+     ]
+    }
+   ]
   },
   {
    "id": "presentation",

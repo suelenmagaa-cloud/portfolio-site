@@ -599,6 +599,10 @@ MCSS = """body.md{background:#fff}.md .intro{display:none}
 .mg button:last-child:nth-child(odd),.mg button.w{grid-column:1/-1}.mg img{display:block;width:100%;height:100%;object-fit:contain}.mg button:hover{transform:translateY(-2px)}.mg button:active{transform:scale(.98)}.mg button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.mg button{transition:none}}
 .mc .nt{font-size:.75rem;line-height:1.5;color:var(--navy);margin:24px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.vl{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid var(--line)}.vl li{border-bottom:1px solid var(--line)}
+.vl button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:44px;padding:12px 0;background:none;border:0;cursor:pointer;text-align:left;font:600 1rem Inter,sans-serif;color:var(--navy)}
+.vl button span{font-weight:400;font-size:.875rem;font-variant-numeric:tabular-nums}.vl button[aria-pressed=true] b{color:var(--ink);box-shadow:inset 0 -2px var(--pink)}
+.vl button:hover b{color:var(--ink)}.vl button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}.vl p{margin:0 0 16px;font-size:.875rem;line-height:1.55}
 .mc.dr{border-style:dashed;border-color:var(--pink)}.mc.dr .mv{display:grid;place-items:center;font:600 .875rem Inter,sans-serif;color:var(--navy)}
 @media(max-width:860px){.mc{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px;border-radius:16px}.ml{margin-top:40px}}"""
 
@@ -611,8 +615,13 @@ def media(data, S, preview=False):
         if it.get('draft') and not preview: continue
         if it.get('playlist'):
             pl = html.escape(it['playlist'])
-            mv = f'<div class="mv"><iframe loading="lazy" title="{html.escape(it["name"][0])}" src="https://www.youtube-nocookie.com/embed/videoseries?list={pl}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+            vs = it.get('videos', [])
+            src = f'https://www.youtube-nocookie.com/embed/{html.escape(vs[0]["id"])}' if vs else f'https://www.youtube-nocookie.com/embed/videoseries?list={pl}'
+            mv = f'<div class="mv"><iframe loading="lazy" title="{html.escape(it["name"][0])}" src="{src}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
             lk = f'<a class="lk" href="https://www.youtube.com/playlist?list={pl}" target="_blank" rel="noopener">{t(P["watch"])}</a>'
+            if vs:
+                lk = ('<ol class="vl">' + ''.join(f'<li><button type="button" data-v="{html.escape(v["id"])}" aria-pressed="{"true" if i == 0 else "false"}"><b>{t(v["title"])}</b><span>{v.get("dur", "")}</span></button>'
+                      f'<p{"" if i == 0 else " hidden"}>{t(v["text"])}</p></li>' for i, v in enumerate(vs)) + '</ol>') + lk
         elif it.get('images'):
             mv = '<div class="mg">' + ''.join(f'<button type="button"' + (' class="w"' if len(x) > 2 and x[2] else '') + f' aria-label="{html.escape(a[0])}"><img loading="lazy" alt="{html.escape(a[0])}" data-pt="{html.escape(a[1])}" src="assets/media/{k}.webp"></button>' for x in it['images'] for k, a in [x[:2]]) + '</div>'
             lk = f'<a class="lk" href="{html.escape(it["video"])}" target="_blank" rel="noopener">{t(it["video_label"])}</a>' if it.get('video') else ''
@@ -624,7 +633,10 @@ def media(data, S, preview=False):
     page = shell('Suelen Magalhães — Media', head + menu + top + f'<ol class="ml">{cards}</ol>' + foot)
     js = ('<script>(function(){var dl=document.querySelector("body>dialog");if(!dl)return;var L=function(){return document.documentElement.dataset.lang||"en"};'
           'document.querySelectorAll(".mg button").forEach(function(b){b.addEventListener("click",function(){var i=b.querySelector("img"),d=dl.querySelector("img");d.src=i.src;d.alt=L()=="pt"?i.dataset.pt:i.alt;dl.showModal()})});'
-          'dl.addEventListener("click",function(){dl.close()})})()</script>')
+          'dl.addEventListener("click",function(){dl.close()})})();'
+          '(function(){document.querySelectorAll(".vl").forEach(function(l){var c=l.closest(".mc"),f=c.querySelector("iframe");l.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){'
+          'l.querySelectorAll("li").forEach(function(li){var o=li.contains(b);li.querySelector("button").setAttribute("aria-pressed",o);li.querySelector("p").hidden=!o});'
+          'f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.v+"?autoplay=1";try{ping()}catch(e){}})})})})()</script>')
     page = page.replace('</style>', BCSS + MCSS + '</style>', 1).replace('<body>', '<body class="md">', 1)
     return page.replace('</body>', js + '</body>', 1)
 
