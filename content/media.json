@@ -298,8 +298,8 @@
    "id": "ppt-gestao-tempo",
    "draft": true,
    "kind": [
-    "Presentation",
-    "Apresentação"
+    "Presentation · AI",
+    "Apresentação · IA"
    ],
    "name": [
     "Time Management",
@@ -310,15 +310,23 @@
     "34 slides"
    ],
    "text": [
-    "{{Who it was for and what you did}}",
-    "{{Para quem foi e o que você fez}}"
+    "Slides for a talk by Márcia Oliveira on leadership and time management, given at a company. She handed me the PowerPoint with the text only; everything else was mine: layout, visual identity, icons and images. I used AI to generate custom images, such as the cover and the slide showing Márcia surrounded by her many roles. The blue comes from her favorite color. Since she presents on other people's computers, the file had to open correctly on any machine.",
+    "Slides para uma palestra da Márcia Oliveira sobre liderança e gestão do tempo, apresentada numa empresa. Ela me entregou o PowerPoint só com os textos, e todo o resto foi meu: layout, identidade visual, ícones e imagens. Usei IA para gerar imagens sob medida, como a capa e o slide da Márcia cercada pelos papéis dela. O azul vem da cor preferida dela. Como ela apresenta no computador de outras pessoas, o arquivo precisava abrir certinho em qualquer máquina."
    ],
    "images": [
     [
      "ppt_01",
      [
-      "Cover slide",
-      "Capa da apresentação"
+      "Cover slide, AI-generated image",
+      "Capa da apresentação, imagem gerada com IA"
+     ],
+     true
+    ],
+    [
+     "ppt_03",
+     [
+      "Slide with Márcia surrounded by her roles, AI-generated image",
+      "Slide da Márcia cercada pelos papéis dela, imagem gerada com IA"
      ],
      true
     ],
@@ -349,15 +357,11 @@
       "Tools slide styled as a notebook",
       "Slide de ferramentas em forma de caderno"
      ]
-    ],
-    [
-     "ppt_21",
-     [
-      "Action plan section slide",
-      "Slide da seção Plano de Ação"
-     ],
-     true
     ]
+   ],
+   "note": [
+    "Cover and the slide with Márcia: images generated with AI. Client logo removed from the cover.",
+    "Capa e slide da Márcia: imagens geradas com IA. Logo do cliente removida da capa."
    ]
   }
  ]
