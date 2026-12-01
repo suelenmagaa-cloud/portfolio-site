@@ -156,22 +156,6 @@
    ]
   },
   {
-   "id": "wedding-album",
-   "draft": true,
-   "kind": [
-    "Print · Editorial",
-    "Impresso · Editorial"
-   ],
-   "name": [
-    "Wedding album",
-    "Álbum de casamento"
-   ],
-   "text": [
-    "{{Context, format and your decisions}}",
-    "{{Contexto, formato e suas decisões}}"
-   ]
-  },
-  {
    "id": "brenda-card",
    "draft": true,
    "kind": [
@@ -221,7 +205,6 @@
   },
   {
    "id": "victoria-oracle",
-   "draft": true,
    "kind": [
     "Print · Editorial · AI",
     "Impresso · Editorial · IA"
@@ -268,6 +251,63 @@
       "O baralho completo: carta de capa, cartas I a IV e a carta extra"
      ],
      true
+    ]
+   ]
+  },
+  {
+   "id": "album-50",
+   "draft": true,
+   "kind": [
+    "Print · Editorial",
+    "Impresso · Editorial"
+   ],
+   "name": [
+    "Golden anniversary album",
+    "Álbum de bodas de ouro"
+   ],
+   "client": "",
+   "count": [
+    "22 × 22 cm · 32 pages",
+    "22 × 22 cm · 32 páginas"
+   ],
+   "text": [
+    "An album for a couple's 50th wedding anniversary. I got the photos from the photographer, Bianca Souza, and did all the retouching; I created the concept and the story, which opens with the 1973 wedding in black and white and arrives at the 50th anniversary party; I designed the whole layout, prepared the files and took care of printing. Along with the album, I gave the couple a printed photo in a frame.",
+    "Álbum dos 50 anos de casados de um casal. Peguei as fotos com a fotógrafa, Bianca Souza, e fiz todo o tratamento; criei o conceito e a historinha, que abre com o casamento de 1973 em preto e branco e chega à festa dos 50 anos; montei todo o layout, fechei os arquivos e cuidei da impressão. Junto com o álbum, dei ao casal uma foto impressa num porta-retratos."
+   ],
+   "note": [
+    "Photography: Bianca Souza. Design: Suelen Magalhães.",
+    "Fotografia: Bianca Souza. Design: Suelen Magalhães."
+   ],
+   "images": [
+    [
+     "album_s1",
+     [
+      "Opening spread: the couple's names and the 1973 wedding photos in black and white",
+      "Abertura: o nome do casal e as fotos do casamento de 1973, em preto e branco"
+     ],
+     true
+    ],
+    [
+     "album_s3",
+     [
+      "Spread with the wedding rings and a framed photo of the couple at 50",
+      "Dupla com as alianças e uma foto do casal aos 50 anos, emoldurada"
+     ],
+     true
+    ],
+    [
+     "album_s2",
+     [
+      "Red roses spread",
+      "Dupla com rosas vermelhas"
+     ]
+    ],
+    [
+     "album_s4",
+     [
+      "Closing spread with credits",
+      "Dupla de fechamento com os créditos"
+     ]
     ]
    ]
   }
