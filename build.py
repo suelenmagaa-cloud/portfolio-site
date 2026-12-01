@@ -607,20 +607,20 @@ MCSS = """body.md{background:#fff}.md .intro{display:none}
 .mf button{min-height:44px;padding:8px 20px;border:1px solid var(--pink);border-radius:999px;background:#fff;color:var(--navy);font:600 .875rem Inter,sans-serif;cursor:pointer;transition:background .3s cubic-bezier(.22,1,.36,1),color .3s}
 .mf button:hover{background:var(--soft)}.mf button:active{transform:translateY(1px)}.mf button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 .mf button[aria-pressed=true]{background:linear-gradient(90deg,#1c1140 0%,#235070 62%,#f28db1 190%);color:#fff;border-color:transparent}
-.ms{display:flex;gap:12px;height:clamp(320px,40vw,440px);margin:0;padding:0;list-style:none}
-.ms li{flex:1 1 0;min-width:0;transition:flex .7s cubic-bezier(.22,1,.36,1)}.ms li.on{flex:5 1 0}.ms li[hidden]{display:none}
-.ms button{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:24px;overflow:hidden;cursor:pointer;background:#1c1140 center/cover no-repeat;color:#fff;text-align:left}
-.ms button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,17,64,.25) 0%,rgba(28,17,64,.55) 55%,rgba(28,17,64,.9) 100%);transition:opacity .5s}
-.ms li.on button::after{background:linear-gradient(180deg,rgba(28,17,64,0) 45%,rgba(28,17,64,.85) 100%)}
-.ms .vt{position:absolute;z-index:1;left:16px;bottom:24px;writing-mode:vertical-rl;transform:rotate(180deg);font:600 1rem Outfit,sans-serif;font-style:normal;white-space:nowrap;max-height:calc(100% - 48px);overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
-.ms .ex{position:absolute;z-index:1;left:32px;right:32px;bottom:28px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .6s cubic-bezier(.22,1,.36,1)}
+.ms{display:flex;gap:8px;height:clamp(180px,20vw,240px);margin:0;padding:0;list-style:none}
+.ms li{flex:1 1 0;min-width:0;transition:flex .7s cubic-bezier(.22,1,.36,1)}.ms li.on{flex:3.2 1 0}.ms li[hidden]{display:none}
+.ms button{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:pointer;background:#f3efff center/cover no-repeat;color:#fff;text-align:left}
+.ms button::after{content:"";position:absolute;inset:0;background:rgba(243,239,255,.84);transition:opacity .5s}.ms button::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,17,64,0) 40%,rgba(28,17,64,.85) 100%);opacity:0;transition:opacity .5s}.ms li.on button::before{opacity:1}.ms li.on button::after{opacity:0}
+
+.ms .vt{position:absolute;z-index:1;left:14px;bottom:18px;color:var(--navy);writing-mode:vertical-rl;transform:rotate(180deg);font:600 .875rem Outfit,sans-serif;font-style:normal;white-space:nowrap;max-height:calc(100% - 36px);overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
+.ms .ex{position:absolute;z-index:1;left:24px;right:24px;bottom:20px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .6s cubic-bezier(.22,1,.36,1)}
 .ms .ex small{display:inline-block;border:1px solid var(--pink);border-radius:999px;padding:4px 12px;font:600 .75rem Inter,sans-serif;letter-spacing:.06em;color:#fff;background:rgba(28,17,64,.4)}
-.ms .ex b{display:block;margin-top:12px;font:700 clamp(1.5rem,2.6vw,2.25rem)/1.1 Outfit,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.ms .ex b{display:block;margin-top:8px;font:700 clamp(1.125rem,1.8vw,1.5rem)/1.15 Outfit,sans-serif;letter-spacing:-.02em;text-wrap:balance}
 .ms li.on .vt{opacity:0}.ms li.on .ex{opacity:1;transform:none;transition-delay:.25s}
-.ms button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}.ms li:not(.on) button:hover::after{opacity:.75}
-.ml{margin-top:32px}.ml>li{display:none}.ml>li.on{display:grid}
+.ms button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}.ms li:not(.on) button:hover::after{opacity:.6}
+.ml{margin-top:24px}.ml>li{display:none}.ml>li.on{display:grid}
 @media(prefers-reduced-motion:reduce){.ms li,.ms .ex,.ms .vt,.ms button::after{transition:none}}
-@media(max-width:700px){.ms{flex-direction:column;height:auto;gap:8px}.ms li{flex:none;height:64px;transition:height .6s cubic-bezier(.22,1,.36,1)}.ms li.on{flex:none;height:240px}
+@media(max-width:700px){.ms{flex-direction:column;height:auto;gap:8px}.ms li{flex:none;height:52px;transition:height .6s cubic-bezier(.22,1,.36,1)}.ms li.on{flex:none;height:180px}
 .ms button{border-radius:16px}.ms .vt{writing-mode:horizontal-tb;transform:none;left:20px;bottom:auto;top:50%;margin-top:-.6em;max-width:calc(100% - 40px);text-overflow:ellipsis}.ms .ex{left:20px;right:20px;bottom:20px}.mx{margin-top:40px}}
 .mc.dr{border-style:dashed;border-color:var(--pink)}.mc.dr .mv{display:grid;place-items:center;font:600 .875rem Inter,sans-serif;color:var(--navy)}
 @media(max-width:860px){.mc{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px;border-radius:16px}.ml{margin-top:40px}}"""
@@ -637,7 +637,7 @@ def media(data, S, preview=False):
     cats = {it.get('cat') for it in vis}
     flt = ''.join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t(l)}</button>' for k, l in P['filters'] if k == 'all' or k in cats)
     strips = ''.join(f'<li data-cat="{it.get("cat", "")}"{" class=on" if n == 0 else ""}><button type="button" data-id="{it["id"]}" aria-controls="{it["id"]}" aria-pressed="{"true" if n == 0 else "false"}" style="background-image:url({html.escape(cov(it))})">'
-                     f'<i class="vt">{t(it.get("short", it["name"]))}</i><span class="ex"><small>{t(it["kind"])}</small><b>{t(it["name"])}</b></span></button></li>' for n, it in enumerate(vis))
+                     f'<i class="vt">{t(it.get("short", it["name"]))}</i><span class="ex"><small>{t(it["kind"])}</small><b>{t(it.get("short", it["name"]))}</b></span></button></li>' for n, it in enumerate(vis))
     nav = f'<section class="mx"><div class="mf" role="group" aria-label="{html.escape(P["filter_label"][0])}">{flt}</div><ol class="ms">{strips}</ol></section>'
     for n, it in enumerate(vis):
         if it.get('playlist'):
