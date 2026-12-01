@@ -622,6 +622,8 @@ def media(data, S, preview=False):
             if vs:
                 lk = ('<ol class="vl">' + ''.join(f'<li><button type="button" data-v="{html.escape(v.get("id") or "")}" aria-pressed="{"true" if i == 0 else "false"}"><b>{t(v["title"])}</b><span>{v.get("dur", "")}</span></button>'
                       f'<p{"" if i == 0 else " hidden"}>{t(v["text"])}</p></li>' for i, v in enumerate(vs)) + '</ol>')
+        elif it.get('youtube'):
+            mv = f'<div class="mv"><iframe loading="lazy" title="{html.escape(it["name"][0])}" src="https://www.youtube-nocookie.com/embed/{html.escape(it["youtube"])}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'; lk = ''
         elif it.get('images'):
             mv = '<div class="mg">' + ''.join(f'<button type="button"' + (' class="w"' if len(x) > 2 and x[2] else '') + f' aria-label="{html.escape(a[0])}"><img loading="lazy" alt="{html.escape(a[0])}" data-pt="{html.escape(a[1])}" src="assets/media/{k}.webp"></button>' for x in it['images'] for k, a in [x[:2]]) + '</div>'
             lk = f'<a class="lk" href="{html.escape(it["video"])}" target="_blank" rel="noopener">{t(it["video_label"])}</a>' if it.get('video') else ''
