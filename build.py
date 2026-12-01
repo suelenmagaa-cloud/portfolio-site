@@ -599,7 +599,7 @@ MCSS = """body.md{background:#fff}.md .intro{display:none}
 .mg button:last-child:nth-child(odd),.mg button.w{grid-column:1/-1}.mg img{display:block;width:100%;height:100%;object-fit:contain}.mg button:hover{transform:translateY(-2px)}.mg button:active{transform:scale(.98)}.mg button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.mg button{transition:none}}
 .mc .nt{font-size:.75rem;line-height:1.5;color:var(--navy);margin:24px 0 0;padding-top:12px;border-top:1px solid var(--line)}
-.vl{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid var(--line)}.vl li{border-bottom:1px solid var(--line)}
+.mc:has(.vl){align-items:start}.mc:has(.vl) .mv{position:sticky;top:24px}.vl{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid var(--line)}.vl li{border-bottom:1px solid var(--line)}
 .vl button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:44px;padding:12px 0;background:none;border:0;cursor:pointer;text-align:left;font:600 1rem Inter,sans-serif;color:var(--navy)}
 .vl button span{font-weight:400;font-size:.875rem;font-variant-numeric:tabular-nums}.vl button[aria-pressed=true] b{color:var(--ink);box-shadow:inset 0 -2px var(--pink)}
 .vl button:hover b{color:var(--ink)}.vl button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}.vl p{margin:0 0 16px;font-size:.875rem;line-height:1.55}
