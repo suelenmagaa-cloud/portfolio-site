@@ -616,11 +616,11 @@ def media(data, S, preview=False):
         if it.get('playlist'):
             pl = html.escape(it['playlist'])
             vs = it.get('videos', [])
-            src = f'https://www.youtube-nocookie.com/embed/{html.escape(vs[0]["id"])}' if vs else f'https://www.youtube-nocookie.com/embed/videoseries?list={pl}'
+            src = f'https://www.youtube-nocookie.com/embed/{html.escape(vs[0]["id"])}' if vs and vs[0].get("id") else f'https://www.youtube-nocookie.com/embed/videoseries?list={pl}'
             mv = f'<div class="mv"><iframe loading="lazy" title="{html.escape(it["name"][0])}" src="{src}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
             lk = f'<a class="lk" href="https://www.youtube.com/playlist?list={pl}" target="_blank" rel="noopener">{t(P["watch"])}</a>'
             if vs:
-                lk = ('<ol class="vl">' + ''.join(f'<li><button type="button" data-v="{html.escape(v["id"])}" aria-pressed="{"true" if i == 0 else "false"}"><b>{t(v["title"])}</b><span>{v.get("dur", "")}</span></button>'
+                lk = ('<ol class="vl">' + ''.join(f'<li><button type="button" data-v="{html.escape(v.get("id") or "")}" aria-pressed="{"true" if i == 0 else "false"}"><b>{t(v["title"])}</b><span>{v.get("dur", "")}</span></button>'
                       f'<p{"" if i == 0 else " hidden"}>{t(v["text"])}</p></li>' for i, v in enumerate(vs)) + '</ol>') + lk
         elif it.get('images'):
             mv = '<div class="mg">' + ''.join(f'<button type="button"' + (' class="w"' if len(x) > 2 and x[2] else '') + f' aria-label="{html.escape(a[0])}"><img loading="lazy" alt="{html.escape(a[0])}" data-pt="{html.escape(a[1])}" src="assets/media/{k}.webp"></button>' for x in it['images'] for k, a in [x[:2]]) + '</div>'
@@ -636,7 +636,7 @@ def media(data, S, preview=False):
           'dl.addEventListener("click",function(){dl.close()})})();'
           '(function(){document.querySelectorAll(".vl").forEach(function(l){var c=l.closest(".mc"),f=c.querySelector("iframe");l.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){'
           'l.querySelectorAll("li").forEach(function(li){var o=li.contains(b);li.querySelector("button").setAttribute("aria-pressed",o);li.querySelector("p").hidden=!o});'
-          'f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.v+"?autoplay=1";try{ping()}catch(e){}})})})})()</script>')
+          'if(b.dataset.v)f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.v+"?autoplay=1";try{ping()}catch(e){}})})})})()</script>')
     page = page.replace('</style>', BCSS + MCSS + '</style>', 1).replace('<body>', '<body class="md">', 1)
     return page.replace('</body>', js + '</body>', 1)
 

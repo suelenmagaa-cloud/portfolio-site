@@ -29,18 +29,17 @@
     "Vídeo · Educação"
    ],
    "name": [
-    "Distance education videos",
-    "Vídeos de educação a distância"
+    "Unifesp videos",
+    "Vídeos da Unifesp"
    ],
-   "client": "UAB Unifesp",
-   "year": "2019",
+   "client": "UAB · UNA-SUS · tede",
    "count": [
     "11 videos",
     "11 vídeos"
    ],
    "text": [
-    "A video series by UAB Unifesp on distance education. Choose a video to see what I did in each one.",
-    "Série de vídeos da UAB Unifesp sobre educação a distância. Escolha um vídeo para ver o que eu fiz em cada um."
+    "Videos I made at Unifesp for UAB, UNA-SUS and tede. On tede I created the concept for everything, including the videos: the hands were born there. Choose a video to see what I did in each one.",
+    "Vídeos que fiz na Unifesp para a UAB, a UNA-SUS e o tede. No tede, criei o conceito de tudo, inclusive dos vídeos: as mãozinhas nasceram ali. Escolha um vídeo para ver o que eu fiz em cada um."
    ],
    "playlist": "PLVA3W1K73hoMCqboxbiBXY6fDJZr6ts-g",
    "videos": [
@@ -54,6 +53,20 @@
      "text": [
       "Introduces distance education at Unifesp and teaches students how to study remotely. Made later in the series, it brings a bit of everything together: the hands I created for the series, from concept through development to production, and even footage of the team.",
       "Apresenta a EaD da Unifesp e ensina a estudar a distância. Como foi feito mais para a frente, reúne um pouco de tudo da série: as mãozinhas que eu criei, da concepção ao desenvolvimento e à produção, e até imagens da equipe."
+     ],
+     "pos": 1
+    },
+    {
+     "id": null,
+     "pos": 5,
+     "title": [
+      "Course | Innovation in Projects in Non-formal Spaces",
+      "Disciplina | Inovação em Projetos em Espaços Não Formais"
+     ],
+     "dur": "1:11",
+     "text": [
+      "Presentation video for one of tede's courses. The semester's theme was {{viveracidade}}, so we took the professor to the subway to shoot. I was director and scriptwriter, on top of the concept; I followed the shoots and even asked the subway for permission to film.",
+      "Vídeo de apresentação de uma disciplina do tede. O tema do semestre era {{viveracidade}}, então fomos com a professora até o metrô para gravar. Fui diretora e roteirista, além de criar o conceito; acompanhei as gravações e até pedi autorização ao metrô para filmar."
      ]
     }
    ]
