@@ -187,7 +187,6 @@
   },
   {
    "id": "brenda-card",
-   "draft": true,
    "kind": [
     "Print · Phygital · AI",
     "Impresso · Phygital · IA"
@@ -201,6 +200,14 @@
     "Um dia a Brenda falou que fazia de TUDO no trabalho (e faz mesmo). Daí veio o conceito: um cartão de 23 anos inspirado nas caixas de boneca “profissões”, com a Brenda como protagonista, uma designer que gosta de arte e ama o gato Ghost. A frente mostra a personagem; o verso lista os “talentos” e acessórios dela; uma cartela de adesivos recortados acompanha o cartão, e o QR code do verso abre um vídeo. Gerei as imagens e o vídeo com IA, porque não tinha Photoshop na época, e fiz toda a finalização no Affinity."
    ],
    "images": [
+    [
+     "brenda_mockup",
+     [
+      "Mockup: the card's back on an acrylic stand and its front leaning on a bookshelf, next to Ghost, the cat, with pencils and a watercolor tin",
+      "Mockup: o verso do cartão num suporte de acrílico e a frente apoiada numa estante, ao lado do Ghost, o gato, com lápis e um estojo de aquarela"
+     ],
+     true
+    ],
     [
      "brenda_front",
      [
@@ -233,7 +240,7 @@
     "Peça pessoal, sem fins comerciais, feita como presente. Barbie e Mattel são marcas registradas da Mattel, Inc.; este cartão é uma paródia afetiva, sem vínculo ou endosso da marca."
    ],
    "cat": "print",
-   "cover": "brenda_front",
+   "cover": "brenda_mockup",
    "short": [
     "Brenda faz tudo",
     "Brenda faz tudo"
