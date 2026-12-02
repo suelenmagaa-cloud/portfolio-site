@@ -902,7 +902,7 @@ def ia(data, S):
             vids = ''.join(f'<video lang="{l}" controls preload="none" playsinline poster="assets/media/{v}_{l}.webp"><source src="assets/media/{v}_{l}.mp4" type="video/mp4"></video>' for l in ('en', 'pt'))
             return f'<div class="dn"><u>{t(x["status"])}</u><b>{t(o[0])}</b><p>{t(o[1])}</p>{vids}</div>'
         return f'<div class="wip"><u><i></i>{t(["In progress","Em andamento"])}</u><b>{t(o[0])}</b><p>{t(o[1])}</p></div>'
-    out_ = f'<section class="a8"><span class="k">{t(P["out_k"])}</span><div class="og">' + ''.join(oc(o) for o in P['out']) + '</div></section>'
+    out_ = f'<section class="a8"><span class="k">{t(P["out_k"])}</span><div class="og">' + ''.join(oc(o) for o in P['out'] if not (len(o) > 2 and o[2].get('hidden'))) + '</div></section>'
     GI = ['<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v13a2 2 0 012-2h6z"/></svg>',
