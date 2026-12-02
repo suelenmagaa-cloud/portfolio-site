@@ -83,7 +83,7 @@ def case(c, L, cs, n):
             f'<div class="car"><button class="ar l" aria-label="Previous / Anterior">&#8249;</button><div class="track" tabindex="0">{slides}</div><button class="ar r" aria-label="Next / Próximo">&#8250;</button></div><div class="dots"></div>'
             f'{figma(c, L)}<div class="nx">{nav}</div></article>')
 
-CSS = """:root{--ink:#14122b;--navy:#235070;--violet:#7c6cf6;--pink:#f28db1;--soft:#f3efff;--line:#e0d9ff;--c:#27506f;
+CSS = """:root{--ink:#14122b;--navy:#235070;--violet:#7c6cf6;--pink:#f28db1;--soft:#f3efff;--line:#e0d9ff;--deep:#1c1140;--c:#27506f;
 --hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64l28 16v20M28 64L0 80v20' fill='none' stroke='%23fff' stroke-opacity='.1'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;overflow-x:hidden;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--navy);background:#fff}main{max-width:1080px;margin:auto;padding:16px;counter-reset:c}
 h2,h3{font-family:Outfit,Inter,system-ui,sans-serif}
@@ -596,7 +596,10 @@ MCSS = """body.md{background:#fff}.md .intro{display:none}
 .mc .lk{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 24px;border:1px solid var(--pink);border-radius:999px;color:var(--navy);font:600 .875rem Inter,sans-serif;text-decoration:none;transition:background .3s cubic-bezier(.22,1,.36,1)}
 .mc .lk:hover{background:var(--soft)}.mc .lk:active{transform:translateY(1px)}.mc .lk:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mg button{display:block;padding:0;border:1px solid var(--line);background:var(--soft);border-radius:12px;overflow:hidden;cursor:zoom-in;transition:transform .3s cubic-bezier(.22,1,.36,1)}
-.mg button:last-child:nth-child(odd),.mg button.w{grid-column:1/-1}.mg img{display:block;width:100%;height:100%;object-fit:contain}.mg button:hover{transform:translateY(-2px)}.mg button:active{transform:scale(.98)}.mg button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.mg button:last-child:nth-child(odd),.mg button.w{grid-column:1/-1}
+.mg .vq{margin:0;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--deep)}
+.mg .vq iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.mg .vq figcaption{padding:8px 12px;font:600 .75rem Inter,sans-serif;color:#fff;background:var(--deep)}.mg img{display:block;width:100%;height:100%;object-fit:contain}.mg button:hover{transform:translateY(-2px)}.mg button:active{transform:scale(.98)}.mg button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.mg button{transition:none}}
 .mc .nt{font-size:.75rem;line-height:1.5;color:var(--navy);margin:24px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .mc:has(.vl){align-items:start}.mc:has(.vl) .mv{position:sticky;top:24px}.vl{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid var(--line)}.vl li{border-bottom:1px solid var(--line)}
@@ -654,6 +657,11 @@ def media(data, S, preview=False):
         elif it.get('images'):
             mv = '<div class="mg">' + ''.join(f'<button type="button"' + (' class="w"' if len(x) > 2 and x[2] else '') + f' aria-label="{html.escape(a[0])}"><img loading="lazy" alt="{html.escape(a[0])}" data-pt="{html.escape(a[1])}" src="assets/media/{k}.webp"></button>' for x in it['images'] for k, a in [x[:2]]) + '</div>'
             lk = f'<a class="lk" href="{html.escape(it["video"])}" target="_blank" rel="noopener">{t(it["video_label"])}</a>' if it.get('video') else ''
+            dm = re.search(r'drive\.google\.com/file/d/([\w-]+)', it.get('video', ''))
+            if it.get('video_embed') and dm:
+                mv = mv[:-6] + (f'<figure class="vq"><iframe loading="lazy" title="{html.escape(it["video_label"][0])}" src="https://drive.google.com/file/d/{dm.group(1)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>'
+                                f'<figcaption>{t(it["video_label"])}</figcaption></figure></div>')
+                lk = ''
         else:
             mv = f'<div class="mv">{t(P["draft"])}</div>'; lk = ''
         meta = ' · '.join(x for x in (html.escape(it.get('client', '')), it.get('year', ''), t(it['count']) if it.get('count') else '') if x)
@@ -750,7 +758,7 @@ ICSS = """.a10{padding:clamp(40px,6vw,72px) 0 0}.a10 h2{font:700 clamp(1.5rem,3.
 .a10 .gs b{font:700 1.25rem Outfit,sans-serif;letter-spacing:-.02em;color:#235070}.a10 .gs li>span{font:500 1rem/1.4 Inter,sans-serif;color:var(--ink)}
 @media(max-width:640px){.a10 .gs li{grid-template-columns:28px minmax(0,1fr)}.a10 .gs li>span{grid-column:2}}
 .a10l{padding-top:clamp(28px,4vw,44px)}.a10 .gq{margin:40px 0 0;font:500 clamp(1.15rem,2.2vw,1.45rem)/1.35 Outfit,sans-serif;color:var(--ink);padding-left:22px;border-left:6px solid #f28db1;max-width:46ch}.a10 .gq strong{color:#235070;font-weight:700}
-.a8 .wip{position:relative;border:1.5px dashed #f28db1;background:linear-gradient(135deg,#fff5f9,#f3f6fd);border-radius:16px;padding:16px 18px 16px}.a8 .wip u{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font:700 .68rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c4457f;background:#fff;border:1px solid #f9c3d8;border-radius:999px;padding:5px 11px;margin-bottom:10px}.a8 .wip u i{width:8px;height:8px;border-radius:50%;background:#f28db1;animation:wpd 1.4s ease-in-out infinite}.a8 .wip b{font-size:1.1rem}
+.a8 .wip{position:relative;border:1.5px dashed #f28db1;background:linear-gradient(135deg,#fff5f9,#f3f6fd);border-radius:16px;padding:16px 18px 16px}.a8 .wip u{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font:700 .68rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c4457f;background:#fff;border:1px solid #f9c3d8;border-radius:999px;padding:5px 11px;margin-bottom:10px}.a8 .wip u i{width:8px;height:8px;border-radius:50%;background:#f28db1;animation:wpd 1.4s ease-in-out infinite}.a8 .wip b{font-size:1.1rem}.a8 .dn{grid-column:1/-1;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:16px 18px}.a8 .dn u{display:inline-block;text-decoration:none;font:700 .68rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);border:1px solid var(--pink);border-radius:999px;padding:5px 11px;margin-bottom:10px}.a8 .dn b{font-size:1.1rem}.a8 .dn video{width:100%;margin-top:12px;border-radius:12px;background:var(--deep);aspect-ratio:16/9}
 @keyframes wpd{0%,100%{box-shadow:0 0 0 0 rgba(242,141,177,.7)}50%{box-shadow:0 0 0 7px rgba(242,141,177,0)}}@media(prefers-reduced-motion:reduce){.a8 .wip u i{animation:none}}
 .ihq{position:relative;width:100%;border-bottom:1px solid rgba(191,224,255,.22);padding-bottom:clamp(26px,3vw,36px);margin-bottom:clamp(24px,3vw,32px)}
 .ihq .k{display:block;color:#f9b4cf}.ihq .pc{color:#d6e8fa;max-width:none;font-size:1rem}
@@ -887,7 +895,14 @@ def ia(data, S):
              'if(matchMedia("(prefers-reduced-motion:reduce)").matches){set(n);return}set(0);'
              'setInterval(function(){i=(i+1)%(n+2);set(Math.min(i,n))},1500)})()</script></div>')
     rules_ = f'<section class="fb a7"><div class="in"><span class="k">{t(P["rules_k"])}</span><ol>' + ''.join(f'<li>{t(x)}</li>' for x in P['rules']) + '</ol></div></section>'
-    out_ = f'<section class="a8"><span class="k">{t(P["out_k"])}</span><div class="og">' + ''.join(f'<div class="wip"><u><i></i>{t(["In progress","Em andamento"])}</u><b>{t(o[0])}</b><p>{t(o[1])}</p></div>' for o in P['out']) + '</div></section>'
+    def oc(o):
+        x = o[2] if len(o) > 2 else {}
+        if x.get('video'):
+            v = x['video']
+            vids = ''.join(f'<video lang="{l}" controls preload="none" playsinline poster="assets/media/{v}_{l}.webp"><source src="assets/media/{v}_{l}.mp4" type="video/mp4"></video>' for l in ('en', 'pt'))
+            return f'<div class="dn"><u>{t(x["status"])}</u><b>{t(o[0])}</b><p>{t(o[1])}</p>{vids}</div>'
+        return f'<div class="wip"><u><i></i>{t(["In progress","Em andamento"])}</u><b>{t(o[0])}</b><p>{t(o[1])}</p></div>'
+    out_ = f'<section class="a8"><span class="k">{t(P["out_k"])}</span><div class="og">' + ''.join(oc(o) for o in P['out']) + '</div></section>'
     GI = ['<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v13a2 2 0 012-2h6z"/></svg>',

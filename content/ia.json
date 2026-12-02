@@ -460,6 +460,23 @@
   "out": [
    [
     [
+     "Brenda's card mockup",
+     "Mockup do cartão da Brenda"
+    ],
+    [
+     "How I directed Claude and Gemini to turn a stock photo and a rough sketch into a portfolio image: who did what, what went wrong and how it was fixed.",
+     "Como dirigi o Claude e o Gemini para transformar uma foto de banco de imagens e um rascunho numa imagem de portfólio: quem fez o quê, o que deu errado e como foi corrigido."
+    ],
+    {
+     "video": "brenda_processo",
+     "status": [
+      "Done",
+      "Pronto"
+     ]
+    }
+   ],
+   [
+    [
      "Political radar",
      "Radar político"
     ],

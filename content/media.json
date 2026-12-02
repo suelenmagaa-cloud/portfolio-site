@@ -57,6 +57,125 @@
  },
  "items": [
   {
+   "id": "brenda-card",
+   "kind": [
+    "Print · Phygital · AI",
+    "Impresso · Phygital · IA"
+   ],
+   "name": [
+    "“Brenda faz tudo”: birthday card",
+    "“Brenda faz tudo”: cartão de aniversário"
+   ],
+   "text": [
+    "Brenda once said she does EVERYTHING at work (and she really does). That became the concept: a 23rd-birthday card styled as a “careers” fashion-doll box, starring Brenda, a designer who loves art and her cat, Ghost. The front shows the character; the back lists her “skills” and accessories; a sheet of die-cut stickers comes with it, and the QR code on the back opens a video. I generated the images and video with AI, since I didn't have Photoshop at the time, and did all the finishing in Affinity.",
+    "Um dia a Brenda falou que fazia de TUDO no trabalho (e faz mesmo). Daí veio o conceito: um cartão de 23 anos inspirado nas caixas de boneca “profissões”, com a Brenda como protagonista, uma designer que gosta de arte e ama o gato Ghost. A frente mostra a personagem; o verso lista os “talentos” e acessórios dela; uma cartela de adesivos recortados acompanha o cartão, e o QR code do verso abre um vídeo. Gerei as imagens e o vídeo com IA, porque não tinha Photoshop na época, e fiz toda a finalização no Affinity."
+   ],
+   "images": [
+    [
+     "brenda_mockup",
+     [
+      "Mockup: the card's back on an acrylic stand and its front leaning on a bookshelf, next to Ghost, the cat, with pencils and a watercolor tin",
+      "Mockup: o verso do cartão num suporte de acrílico e a frente apoiada numa estante, ao lado do Ghost, o gato, com lápis e um estojo de aquarela"
+     ],
+     true
+    ],
+    [
+     "brenda_front",
+     [
+      "Card front: the character in her room, with the birthday heart badge",
+      "Frente do cartão: a personagem no quarto, com o selo de aniversário"
+     ]
+    ],
+    [
+     "brenda_back",
+     [
+      "Card back: skills, accessories and the QR code",
+      "Verso do cartão: talentos, acessórios e o QR code"
+     ]
+    ],
+    [
+     "brenda_stickers",
+     [
+      "Sticker sheet: cat in a party hat, logo and heart badge",
+      "Cartela de adesivos: gato de chapéu de festa, logo e selo de coração"
+     ]
+    ]
+   ],
+   "video": "https://drive.google.com/file/d/18Mywe1lN8bv_WXUtBeawUp32fGivRuv1/view",
+   "video_label": [
+    "Watch the QR video",
+    "Ver o vídeo do QR"
+   ],
+   "note": [
+    "Personal, non-commercial piece made as a gift. Barbie and Mattel are trademarks of Mattel, Inc.; this card is an affectionate parody with no affiliation or endorsement.",
+    "Peça pessoal, sem fins comerciais, feita como presente. Barbie e Mattel são marcas registradas da Mattel, Inc.; este cartão é uma paródia afetiva, sem vínculo ou endosso da marca."
+   ],
+   "cat": "print",
+   "cover": "brenda_mockup",
+   "short": [
+    "Brenda faz tudo",
+    "Brenda faz tudo"
+   ],
+   "video_embed": true
+  },
+  {
+   "id": "victoria-oracle",
+   "kind": [
+    "Print · Editorial · AI",
+    "Impresso · Editorial · IA"
+   ],
+   "name": [
+    "“Oráculo do Novo Ciclo”: birthday tarot",
+    "“Oráculo do Novo Ciclo”: tarô de aniversário"
+   ],
+   "text": [
+    "A folding birthday card for Vic that comes with a small oracle deck. Vic is on the front, the message is on the back, and the inside is left blank and light so everyone can write. The deck has a cover card, four numbered cards and an extra “Novo Ciclo” card, each printed front and back: an illustration on one side, an ironic reading about work, boundaries and rest on the other, all in one system of frames, numerals and type. The images were generated with AI; I imposed the sheets in InDesign, took them to print and assembled the pieces by hand.",
+    "Um cartão de aniversário dobrável para a Vic, acompanhado de um pequeno baralho-oráculo. A Vic está na frente, a mensagem no verso, e o interior ficou vazio e claro para o pessoal escrever. O baralho tem uma carta de capa, quatro cartas numeradas e uma carta extra, “Novo Ciclo”, todas impressas frente e verso: de um lado a ilustração, do outro uma leitura irônica sobre trabalho, limites e descanso, dentro de um mesmo sistema de molduras, numerais e tipografia. As imagens foram geradas com IA; eu imposicionei as folhas no InDesign, levei para a gráfica e montei tudo à mão."
+   ],
+   "note": [
+    "Personal, non-commercial piece made as a gift.",
+    "Peça pessoal, sem fins comerciais, feita como presente."
+   ],
+   "images": [
+    [
+     "victoria_mockup",
+     [
+      "Mockup: the open card with the closed card on top and the six cards in a half-moon spread",
+      "Mockup: o cartão aberto com o fechado por cima e as seis cartas em meia-lua"
+     ],
+     true
+    ],
+    [
+     "victoria_outside",
+     [
+      "Outside of the card: message on the back, Vic as a fortune teller on the front",
+      "Lado de fora do cartão: mensagem no verso e a Vic como cartomante na frente"
+     ]
+    ],
+    [
+     "victoria_pair",
+     [
+      "Card III, “Doçura”: illustrated front and reading on the back",
+      "Carta III, “Doçura”: frente ilustrada e leitura no verso"
+     ]
+    ],
+    [
+     "victoria_deck",
+     [
+      "The full deck: cover card, cards I to IV and the extra card",
+      "O baralho completo: carta de capa, cartas I a IV e a carta extra"
+     ],
+     true
+    ]
+   ],
+   "cat": "print",
+   "cover": "victoria_mockup",
+   "short": [
+    "Birthday tarot",
+    "Tarô de aniversário"
+   ]
+  },
+  {
    "id": "unifesp-videos",
    "kind": [
     "Video · Education",
@@ -183,124 +302,6 @@
    "short": [
     "Brigadeiro",
     "Brigadeiro"
-   ]
-  },
-  {
-   "id": "brenda-card",
-   "kind": [
-    "Print · Phygital · AI",
-    "Impresso · Phygital · IA"
-   ],
-   "name": [
-    "“Brenda faz tudo”: birthday card",
-    "“Brenda faz tudo”: cartão de aniversário"
-   ],
-   "text": [
-    "Brenda once said she does EVERYTHING at work (and she really does). That became the concept: a 23rd-birthday card styled as a “careers” fashion-doll box, starring Brenda, a designer who loves art and her cat, Ghost. The front shows the character; the back lists her “skills” and accessories; a sheet of die-cut stickers comes with it, and the QR code on the back opens a video. I generated the images and video with AI, since I didn't have Photoshop at the time, and did all the finishing in Affinity.",
-    "Um dia a Brenda falou que fazia de TUDO no trabalho (e faz mesmo). Daí veio o conceito: um cartão de 23 anos inspirado nas caixas de boneca “profissões”, com a Brenda como protagonista, uma designer que gosta de arte e ama o gato Ghost. A frente mostra a personagem; o verso lista os “talentos” e acessórios dela; uma cartela de adesivos recortados acompanha o cartão, e o QR code do verso abre um vídeo. Gerei as imagens e o vídeo com IA, porque não tinha Photoshop na época, e fiz toda a finalização no Affinity."
-   ],
-   "images": [
-    [
-     "brenda_mockup",
-     [
-      "Mockup: the card's back on an acrylic stand and its front leaning on a bookshelf, next to Ghost, the cat, with pencils and a watercolor tin",
-      "Mockup: o verso do cartão num suporte de acrílico e a frente apoiada numa estante, ao lado do Ghost, o gato, com lápis e um estojo de aquarela"
-     ],
-     true
-    ],
-    [
-     "brenda_front",
-     [
-      "Card front: the character in her room, with the birthday heart badge",
-      "Frente do cartão: a personagem no quarto, com o selo de aniversário"
-     ]
-    ],
-    [
-     "brenda_back",
-     [
-      "Card back: skills, accessories and the QR code",
-      "Verso do cartão: talentos, acessórios e o QR code"
-     ]
-    ],
-    [
-     "brenda_stickers",
-     [
-      "Sticker sheet: cat in a party hat, logo and heart badge",
-      "Cartela de adesivos: gato de chapéu de festa, logo e selo de coração"
-     ]
-    ]
-   ],
-   "video": "https://drive.google.com/file/d/18Mywe1lN8bv_WXUtBeawUp32fGivRuv1/view",
-   "video_label": [
-    "Watch the QR video",
-    "Ver o vídeo do QR"
-   ],
-   "note": [
-    "Personal, non-commercial piece made as a gift. Barbie and Mattel are trademarks of Mattel, Inc.; this card is an affectionate parody with no affiliation or endorsement.",
-    "Peça pessoal, sem fins comerciais, feita como presente. Barbie e Mattel são marcas registradas da Mattel, Inc.; este cartão é uma paródia afetiva, sem vínculo ou endosso da marca."
-   ],
-   "cat": "print",
-   "cover": "brenda_mockup",
-   "short": [
-    "Brenda faz tudo",
-    "Brenda faz tudo"
-   ]
-  },
-  {
-   "id": "victoria-oracle",
-   "kind": [
-    "Print · Editorial · AI",
-    "Impresso · Editorial · IA"
-   ],
-   "name": [
-    "“Oráculo do Novo Ciclo”: birthday tarot",
-    "“Oráculo do Novo Ciclo”: tarô de aniversário"
-   ],
-   "text": [
-    "A folding birthday card for Vic that comes with a small oracle deck. Vic is on the front, the message is on the back, and the inside is left blank and light so everyone can write. The deck has a cover card, four numbered cards and an extra “Novo Ciclo” card, each printed front and back: an illustration on one side, an ironic reading about work, boundaries and rest on the other, all in one system of frames, numerals and type. The images were generated with AI; I imposed the sheets in InDesign, took them to print and assembled the pieces by hand.",
-    "Um cartão de aniversário dobrável para a Vic, acompanhado de um pequeno baralho-oráculo. A Vic está na frente, a mensagem no verso, e o interior ficou vazio e claro para o pessoal escrever. O baralho tem uma carta de capa, quatro cartas numeradas e uma carta extra, “Novo Ciclo”, todas impressas frente e verso: de um lado a ilustração, do outro uma leitura irônica sobre trabalho, limites e descanso, dentro de um mesmo sistema de molduras, numerais e tipografia. As imagens foram geradas com IA; eu imposicionei as folhas no InDesign, levei para a gráfica e montei tudo à mão."
-   ],
-   "note": [
-    "Personal, non-commercial piece made as a gift.",
-    "Peça pessoal, sem fins comerciais, feita como presente."
-   ],
-   "images": [
-    [
-     "victoria_mockup",
-     [
-      "Mockup: the open card with the closed card on top and the six cards in a half-moon spread",
-      "Mockup: o cartão aberto com o fechado por cima e as seis cartas em meia-lua"
-     ],
-     true
-    ],
-    [
-     "victoria_outside",
-     [
-      "Outside of the card: message on the back, Vic as a fortune teller on the front",
-      "Lado de fora do cartão: mensagem no verso e a Vic como cartomante na frente"
-     ]
-    ],
-    [
-     "victoria_pair",
-     [
-      "Card III, “Doçura”: illustrated front and reading on the back",
-      "Carta III, “Doçura”: frente ilustrada e leitura no verso"
-     ]
-    ],
-    [
-     "victoria_deck",
-     [
-      "The full deck: cover card, cards I to IV and the extra card",
-      "O baralho completo: carta de capa, cartas I a IV e a carta extra"
-     ],
-     true
-    ]
-   ],
-   "cat": "print",
-   "cover": "victoria_mockup",
-   "short": [
-    "Birthday tarot",
-    "Tarô de aniversário"
    ]
   },
   {
