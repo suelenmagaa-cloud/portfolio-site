@@ -686,12 +686,12 @@ def media(data, S, preview=False):
     page = page.replace('</style>', BCSS + MCSS + '</style>', 1).replace('<body>', '<body class="md">', 1)
     return page.replace('</body>', js + '</body>', 1)
 
-ACSS = """.av{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(24px,5vw,64px);margin:96px 4px 0;padding-top:32px;border-top:6px solid;border-image:linear-gradient(90deg,#1c1140 0%,#235070 62%,#f28db1 190%) 1}
-.av small{display:inline-block;border:1px solid var(--pink);border-radius:999px;padding:4px 16px;font:600 .75rem Inter,sans-serif;letter-spacing:.06em;color:var(--navy)}
+ACSS = """.av{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px clamp(24px,5vw,64px);margin:96px 4px 0;padding-top:32px;border-top:6px solid;border-image:linear-gradient(90deg,#1c1140 0%,#235070 55%,#f28db1 100%) 1}.avh{grid-column:1/-1}
+.av small{display:inline-block;border:1px solid var(--pink);border-radius:999px;padding:4px 16px;background:var(--pink);font:600 .75rem Inter,sans-serif;letter-spacing:.06em;color:var(--ink)}
 .av h2{font:700 clamp(1.875rem,4vw,2.25rem)/1.05 Outfit,sans-serif;letter-spacing:-.03em;color:var(--ink);margin:12px 0 0;text-wrap:balance}
-.avb p{margin:0 0 16px;font-size:1.125rem;line-height:1.5;color:var(--navy);text-wrap:pretty}
-.avt{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.avp{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 16px 8px 24px;border:1px solid var(--pink);border-radius:999px;background:#fff;color:var(--navy);font:600 .875rem Inter,sans-serif;cursor:pointer;transition:background-color .3s cubic-bezier(.22,1,.36,1),color .3s cubic-bezier(.22,1,.36,1)}
+.avb p:last-child{margin-bottom:0}.avb p{margin:0 0 16px;font-size:1.125rem;line-height:1.5;color:var(--navy);text-wrap:pretty}
+.avt{display:flex;flex-direction:column;gap:12px;align-self:center}
+.avp{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 16px 8px 24px;border:1px solid var(--pink);border-radius:999px;background:#fff;color:var(--navy);font:600 .875rem Inter,sans-serif;cursor:pointer;transition:background-color .3s cubic-bezier(.22,1,.36,1),color .3s cubic-bezier(.22,1,.36,1)}
 .avp i{position:relative;width:12px;height:12px;transition:transform .3s cubic-bezier(.22,1,.36,1)}.avp i::before,.avp i::after{content:"";position:absolute;left:0;top:5px;width:12px;height:2px;border-radius:2px;background:currentColor}.avp i::after{transform:rotate(90deg)}
 .avp:hover{background:var(--soft)}.avp:active{transform:translateY(1px)}.avp:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 .avp[aria-expanded=true]{background:linear-gradient(90deg,#1c1140 0%,#235070 62%,#f28db1 190%);border-color:transparent;color:#fff}.avp[aria-expanded=true] i{transform:rotate(45deg)}
@@ -703,7 +703,7 @@ ACSS = """.av{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
 .avl{display:inline-flex;align-items:center;min-height:44px;padding:8px 24px;border:1px solid var(--pink);border-radius:999px;background:#fff;color:var(--navy);font:600 .875rem Inter,sans-serif;text-decoration:none;transition:background-color .3s cubic-bezier(.22,1,.36,1)}
 .avl:hover{background:var(--soft)}.avl:active{transform:translateY(1px)}.avl:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.avx,.avp,.avp i{transition:none;transform:none}}
-@media(max-width:700px){.av{grid-template-columns:minmax(0,1fr);margin-top:80px}.avs li{flex-basis:calc((100% - 12px)/2)}.avg{columns:2}}
+@media(max-width:700px){.av{grid-template-columns:minmax(0,1fr);margin-top:80px}.avt{align-self:stretch}.avs li{flex-basis:calc((100% - 12px)/2)}.avg{columns:2}}
 body.ab{background:#fff}.ab .intro{display:none}.ab footer .ft{display:none}.ab footer .bandbar{display:none}.ab footer .fl a{display:none}.ab footer .fl{justify-content:center}
 .at{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px clamp(28px,6vw,72px);align-items:end;margin:44px 4px 0}
 .at small{display:inline-block;border:1px solid var(--pink);border-radius:999px;padding:3px 16px;font:600 .75rem Inter,sans-serif;letter-spacing:.06em;color:var(--navy)}
@@ -757,7 +757,7 @@ def about(data, S):
                              + f'<a class="avl" href="media.html#{html.escape(RP["media"])}">{t(RP["more"])}</a>')
         bt = ''.join(f'<button type="button" class="avp" aria-expanded="false" aria-controls="vp-{k}">{t(V["buttons"][k])}<i aria-hidden="true"></i></button>' for k in pn)
         px = ''.join(f'<div class="avx" id="vp-{k}" hidden>{v}</div>' for k, v in pn.items())
-        vo = (f'<section class="av" id="volunteer"><div><small>{t(V["k"])}</small><h2>{t(V["h"])}</h2></div><div class="avb">{vb}<div class="avt">{bt}</div></div>{px}</section>')
+        vo = (f'<section class="av" id="volunteer"><div class="avh"><small>{t(V["k"])}</small><h2>{t(V["h"])}</h2></div><div class="avb">{vb}</div><div class="avt">{bt}</div>{px}</section>')
     page = shell('Suelen Magalhães — About & Contact', head + menu + top + f'<section class="as">{st}</section><section class="ab2">{body}</section>' + vo + ct + foot)
     page = page.replace('</style>', ACSS + '</style>', 1).replace('<body>', '<body class="ab">', 1)
     js = ('<script>(function(){var s=document.querySelector(".as");if(!s)return;var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;'
