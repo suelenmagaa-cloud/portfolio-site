@@ -57,6 +57,81 @@
  },
  "items": [
   {
+   "id": "ppt-gestao-tempo",
+   "kind": [
+    "Presentation · AI",
+    "Apresentação · IA"
+   ],
+   "name": [
+    "Time Management",
+    "Gestão do Tempo"
+   ],
+   "count": [
+    "34 slides",
+    "34 slides"
+   ],
+   "text": [
+    "Slides for a talk by Márcia Oliveira on leadership and time management, given at a company. She handed me the PowerPoint with the text only; everything else was mine: layout, visual identity, icons and images. I used AI to generate custom images, such as the cover and the slide showing Márcia surrounded by her many roles. The blue comes from her favorite color. Since she presents on other people's computers, the file had to open correctly on any machine.",
+    "Slides para uma palestra da Márcia Oliveira sobre liderança e gestão do tempo, apresentada numa empresa. Ela me entregou o PowerPoint só com os textos, e todo o resto foi meu: layout, identidade visual, ícones e imagens. Usei IA para gerar imagens sob medida, como a capa e o slide da Márcia cercada pelos papéis dela. O azul vem da cor preferida dela. Como ela apresenta no computador de outras pessoas, o arquivo precisava abrir certinho em qualquer máquina."
+   ],
+   "images": [
+    [
+     "ppt_01",
+     [
+      "Cover slide, AI-generated image",
+      "Capa da apresentação, imagem gerada com IA"
+     ],
+     true
+    ],
+    [
+     "ppt_03",
+     [
+      "Slide with Márcia surrounded by her roles, AI-generated image",
+      "Slide da Márcia cercada pelos papéis dela, imagem gerada com IA"
+     ],
+     true
+    ],
+    [
+     "ppt_13",
+     [
+      "Slide on planning and organization, with icon and bullet list",
+      "Slide sobre planejamento e organização, com ícone e tópicos"
+     ]
+    ],
+    [
+     "ppt_27",
+     [
+      "Eisenhower matrix slide",
+      "Slide da matriz de Eisenhower"
+     ]
+    ],
+    [
+     "ppt_06",
+     [
+      "Slide simplifying task management into four steps",
+      "Slide que resume a gestão das demandas em quatro passos"
+     ]
+    ],
+    [
+     "ppt_26",
+     [
+      "Tools slide styled as a notebook",
+      "Slide de ferramentas em forma de caderno"
+     ]
+    ]
+   ],
+   "note": [
+    "Cover and the slide with Márcia: images generated with AI. The client's logo on the cover was replaced with a placeholder.",
+    "Capa e slide da Márcia: imagens geradas com IA. Na capa, a logo do cliente foi trocada por um placeholder."
+   ],
+   "cat": "deck",
+   "cover": "ppt_03",
+   "short": [
+    "Time Management",
+    "Gestão do Tempo"
+   ]
+  },
+  {
    "id": "brenda-card",
    "kind": [
     "Print · Phygital · AI",
@@ -364,81 +439,6 @@
    "short": [
     "Golden anniversary",
     "Bodas de ouro"
-   ]
-  },
-  {
-   "id": "ppt-gestao-tempo",
-   "kind": [
-    "Presentation · AI",
-    "Apresentação · IA"
-   ],
-   "name": [
-    "Time Management",
-    "Gestão do Tempo"
-   ],
-   "count": [
-    "34 slides",
-    "34 slides"
-   ],
-   "text": [
-    "Slides for a talk by Márcia Oliveira on leadership and time management, given at a company. She handed me the PowerPoint with the text only; everything else was mine: layout, visual identity, icons and images. I used AI to generate custom images, such as the cover and the slide showing Márcia surrounded by her many roles. The blue comes from her favorite color. Since she presents on other people's computers, the file had to open correctly on any machine.",
-    "Slides para uma palestra da Márcia Oliveira sobre liderança e gestão do tempo, apresentada numa empresa. Ela me entregou o PowerPoint só com os textos, e todo o resto foi meu: layout, identidade visual, ícones e imagens. Usei IA para gerar imagens sob medida, como a capa e o slide da Márcia cercada pelos papéis dela. O azul vem da cor preferida dela. Como ela apresenta no computador de outras pessoas, o arquivo precisava abrir certinho em qualquer máquina."
-   ],
-   "images": [
-    [
-     "ppt_01",
-     [
-      "Cover slide, AI-generated image",
-      "Capa da apresentação, imagem gerada com IA"
-     ],
-     true
-    ],
-    [
-     "ppt_03",
-     [
-      "Slide with Márcia surrounded by her roles, AI-generated image",
-      "Slide da Márcia cercada pelos papéis dela, imagem gerada com IA"
-     ],
-     true
-    ],
-    [
-     "ppt_13",
-     [
-      "Slide on planning and organization, with icon and bullet list",
-      "Slide sobre planejamento e organização, com ícone e tópicos"
-     ]
-    ],
-    [
-     "ppt_27",
-     [
-      "Eisenhower matrix slide",
-      "Slide da matriz de Eisenhower"
-     ]
-    ],
-    [
-     "ppt_06",
-     [
-      "Slide simplifying task management into four steps",
-      "Slide que resume a gestão das demandas em quatro passos"
-     ]
-    ],
-    [
-     "ppt_26",
-     [
-      "Tools slide styled as a notebook",
-      "Slide de ferramentas em forma de caderno"
-     ]
-    ]
-   ],
-   "note": [
-    "Cover and the slide with Márcia: images generated with AI. The client's logo on the cover was replaced with a placeholder.",
-    "Capa e slide da Márcia: imagens geradas com IA. Na capa, a logo do cliente foi trocada por um placeholder."
-   ],
-   "cat": "deck",
-   "cover": "ppt_03",
-   "short": [
-    "Time Management",
-    "Gestão do Tempo"
    ]
   }
  ]
