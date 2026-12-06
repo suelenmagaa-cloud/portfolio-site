@@ -456,7 +456,7 @@ BCSS = """body.br{background:#fff}.br .intro{display:none}
 .bt p{font-size:1.1rem;line-height:1.5;color:var(--navy);max-width:52ch;margin:0}
 .bi{margin:64px 4px 0}.bi h2{font-size:1.7rem;margin:0 0 22px;color:var(--ink);letter-spacing:-.02em}
 .bl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
-.bl a{display:block;text-decoration:none;color:inherit}.bl .th{aspect-ratio:2/1;border-radius:20px;overflow:hidden;background:#fff;border:1px solid #e6e2f2;transition:transform .25s,box-shadow .25s}.bl .th img{width:100%;height:100%;object-fit:cover;display:block}
+.bl a{display:block;text-decoration:none;color:inherit}.bl .th{aspect-ratio:2/1;border-radius:20px;overflow:hidden;background:#fff;border:1px solid #e6e2f2;transition:transform .25s,box-shadow .25s}.bl .th img{width:100%;height:100%;object-fit:cover;display:block}.bl .th:has(.lg){aspect-ratio:auto;height:96px;display:flex;align-items:center;justify-content:center;border:0;border-radius:0;background:none;overflow:visible}.bl .th .lg{width:auto;max-width:100%;object-fit:contain}.bl a:hover .th:has(.lg){box-shadow:none}.bl a:focus-visible{outline:2px solid var(--pink);outline-offset:4px;border-radius:8px}@media(max-width:700px){.bl .th:has(.lg){height:80px}.bl .th .lg{max-height:64px}}
 .bl a:hover .th{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,18,43,.16)}
 .bl .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.bl b{display:block;font:600 1rem Outfit,sans-serif;color:var(--ink);margin-top:10px}.bl span{display:block;font-size:.8rem;color:var(--navy)}.bl i{font:600 .75rem Inter,sans-serif;font-style:normal;color:var(--pink-ink);letter-spacing:.1em}
 .sc{--fg:#14122b;--ac:#054557;--bar:var(--ac);background:#fff;color:var(--fg);border:1px solid #e6e2f2;border-radius:32px;padding:48px 52px;margin:56px 0 0!important;position:relative;overflow:hidden}
@@ -487,7 +487,7 @@ def brands(data, S):
     head, menu, foot = chrome(S, 4)
     def im(k, n): return f'assets/brands/{k}_{n:02d}.webp'
     top = (f'<section class="bt"><h1>{t(P["title"])}</h1><div class="br"><p class="ld">{t(P["lead"])}</p><p>{t(P["intro"])}</p></div></section>')
-    idx = ''.join(f'<li><a href="#{b["id"]}"><div class="th"><img loading="lazy" alt="" src="{im(b["key"], b["hero"])}"></div><span class="sr">{html.escape(b["name"])}</span></a></li>' for b in data['brands'])
+    idx = ''.join(f'<li><a href="#{b["id"]}"><div class="th">' + (f'<img class="lg" loading="lazy" alt="" src="assets/brands/logo_{b["key"]}.webp" style="height:{b["logo_h"]}px">' if (R / 'assets' / 'brands' / f'logo_{b["key"]}.webp').exists() else f'<img loading="lazy" alt="" src="{im(b["key"], b["hero"])}">') + '</div><span class="sr">{html.escape(b["name"])}</span></a></li>' for b in data['brands'])
     index = f'<section class="bi"><h2>{t(P["index"])}</h2><ol class="bl">{idx}</ol></section>'
     scenes = ''
     def lum(c):

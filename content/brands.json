@@ -229,7 +229,8 @@
       "O nome sozinho, ou o “i” com o pingo."
      ]
     }
-   ]
+   ],
+   "logo_h": 56
   },
   {
    "id": "gisa",
@@ -445,7 +446,8 @@
       "A marca sobre fotos de alimentos saudáveis."
      ]
     }
-   ]
+   ],
+   "logo_h": 80
   },
   {
    "id": "efficiency",
@@ -578,7 +580,8 @@
      "moderna, sem serifa e arredondada"
     ]
    ],
-   "apps": []
+   "apps": [],
+   "logo_h": 80
   },
   {
    "id": "fkl",
@@ -705,7 +708,8 @@
     }
    ],
    "type": [],
-   "apps": []
+   "apps": [],
+   "logo_h": 50
   },
   {
    "id": "tellini",
@@ -838,7 +842,8 @@
      "a tipografia escolhida; Futura Std na sua ausência"
     ]
    ],
-   "apps": []
+   "apps": [],
+   "logo_h": 56
   },
   {
    "id": "helpia",
@@ -937,7 +942,8 @@
    ],
    "type": [],
    "apps": [],
-   "pshow": 2
+   "pshow": 2,
+   "logo_h": 64
   }
  ]
 }
