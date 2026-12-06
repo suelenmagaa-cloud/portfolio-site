@@ -29,5 +29,7 @@ Feito:
 - `404.html`, `sitemap.xml`, `robots.txt`, favicon e descrição para buscadores/LinkedIn.
 - Endereços do Wix, atuais e antigos (`/pharma`, `/health`, `/brands`, `/about`, `/ia-design`, `/farmacêutico`, `/impressos`, `/sobre`…), redirecionam para a página nova — só passam a valer quando o domínio apontar para o GitHub. Lista em `site.wix_redirects` no `cases.json`.
 
-Falta decidir:
-- Domínio: quando aprovar, trocar `site.base_url` para `https://www.suelenmagaa.com.br/`, criar o arquivo `CNAME` e apontar o DNS no Registro.br para o GitHub Pages. Não fazer antes de tudo aprovado — o CNAME redireciona o github.io para o domínio.
+Domínio (dez/2026):
+- `site.base_url` = `https://www.suelenmagaa.com.br/`. Domínio personalizado configurado em Settings → Pages (com deploy por Actions não existe arquivo `CNAME`).
+- DNS no Registro.br (servidores do Registro.br, não mais os do Wix): A do domínio raiz para 185.199.108.153, 185.199.109.153, 185.199.110.153 e 185.199.111.153; AAAA para 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153 e 2606:50c0:8003::153; CNAME `www` → `suelenmagaa-cloud.github.io`.
+- O endereço github.io passa a redirecionar para o domínio.
