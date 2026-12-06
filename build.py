@@ -627,10 +627,10 @@ MCSS = """body.md{background:#fff}.md .intro{display:none}
 .ms{display:flex;gap:8px;height:clamp(180px,20vw,240px);margin:0;padding:0;list-style:none}
 .ms li{flex:1 1 0;min-width:0;transition:flex .7s cubic-bezier(.22,1,.36,1)}.ms li.on{flex:3.2 1 0}.ms li[hidden]{display:none}
 .ms button{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:pointer;background:#f3efff center/cover no-repeat;color:#fff;text-align:left}
-.ms button::after{content:"";position:absolute;inset:0;background:rgba(243,239,255,.84);transition:opacity .5s}.ms button::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,17,64,0) 40%,rgba(28,17,64,.85) 100%);opacity:0;transition:opacity .5s}.ms li.on button::before{opacity:1}.ms li.on button::after{opacity:0}
+.ms .bg{position:absolute;inset:-2px;background:#f3efff center/cover no-repeat}.ms .bg.yt{inset:-18% -2px}.ms button::after{content:"";position:absolute;z-index:1;inset:0;background:rgba(243,239,255,.84);transition:opacity .5s}.ms button::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(28,17,64,0) 40%,rgba(28,17,64,.85) 100%);opacity:0;transition:opacity .5s}.ms li.on button::before{opacity:1}.ms li.on button::after{opacity:0}
 
-.ms .vt{position:absolute;z-index:1;left:14px;bottom:18px;color:var(--navy);writing-mode:vertical-rl;transform:rotate(180deg);font:600 .875rem Outfit,sans-serif;font-style:normal;white-space:nowrap;max-height:calc(100% - 36px);overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
-.ms .ex{position:absolute;z-index:1;left:24px;right:24px;bottom:20px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .6s cubic-bezier(.22,1,.36,1)}
+.ms .vt{position:absolute;z-index:2;left:14px;bottom:18px;color:var(--navy);writing-mode:vertical-rl;transform:rotate(180deg);font:600 .875rem Outfit,sans-serif;font-style:normal;white-space:nowrap;max-height:calc(100% - 36px);overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
+.ms .ex{position:absolute;z-index:2;left:24px;right:24px;bottom:20px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .6s cubic-bezier(.22,1,.36,1)}
 .ms .ex small{display:inline-block;border:1px solid var(--pink);border-radius:999px;padding:4px 12px;font:600 .75rem Inter,sans-serif;letter-spacing:.06em;color:#fff;background:rgba(28,17,64,.4)}
 .ms .ex b{display:block;margin-top:8px;font:700 clamp(1.125rem,1.8vw,1.5rem)/1.15 Outfit,sans-serif;letter-spacing:-.02em;text-wrap:balance}
 .ms li.on .vt{opacity:0}.ms li.on .ex{opacity:1;transform:none;transition-delay:.25s}
@@ -649,11 +649,11 @@ def media(data, S, preview=False):
     cards = ''
     vis = [it for it in data['items'] if preview or not it.get('draft')]
     def cov(it):
-        c = it.get('cover', '')
+        c = it.get('strip') or it.get('cover', '')
         return f'https://i.ytimg.com/vi/{c[3:]}/hqdefault.jpg' if c.startswith('yt:') else f'assets/media/{c}.webp'
     cats = {it.get('cat') for it in vis}
     flt = ''.join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t(l)}</button>' for k, l in P['filters'] if k == 'all' or k in cats)
-    strips = ''.join(f'<li data-cat="{it.get("cat", "")}"{" class=on" if n == 0 else ""}><button type="button" data-id="{it["id"]}" aria-controls="{it["id"]}" aria-pressed="{"true" if n == 0 else "false"}" style="background-image:url({html.escape(cov(it))})">'
+    strips = ''.join(f'<li data-cat="{it.get("cat", "")}"{" class=on" if n == 0 else ""}><button type="button" data-id="{it["id"]}" aria-controls="{it["id"]}" aria-pressed="{"true" if n == 0 else "false"}"><span class="bg{" yt" if (it.get("strip") or it.get("cover", "")).startswith("yt:") else ""}" style="background-image:url({html.escape(cov(it))})"></span>'
                      f'<i class="vt">{t(it.get("short", it["name"]))}</i><span class="ex"><small>{t(it["kind"])}</small><b>{t(it.get("short", it["name"]))}</b></span></button></li>' for n, it in enumerate(vis))
     nav = f'<section class="mx"><div class="mf" role="group" aria-label="{html.escape(P["filter_label"][0])}">{flt}</div><ol class="ms">{strips}</ol></section>'
     for n, it in enumerate(vis):
