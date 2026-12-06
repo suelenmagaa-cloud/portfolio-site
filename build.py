@@ -63,10 +63,10 @@ def pic(c, k):
 def h2(x):
     return ''.join(f'<span lang="{l}">{html.escape(x[i].split(" — ")[0])} <em>{html.escape(x[i].split(" — ")[-1])}</em></span>' for i, l in enumerate(('en', 'pt')))
 
-def secnav(items):
+def secnav(items, cls=''):
     """Índice fixo de seções (mesmo visual das pílulas do Product); marca a seção visível com aria-current."""
     if not items: return ''
-    return '<nav class="pills sx" aria-label="Sections">' + ''.join(f'<a href="#{k}">{t(l)}</a>' for k, l in items) + '</nav>'
+    return f'<nav class="pills sx{cls}" aria-label="Sections">' + ''.join(f'<a href="#{k}">{t(l)}</a>' for k, l in items) + '</nav>'
 
 def pills(cs, cur):
     out = ''
@@ -216,9 +216,9 @@ def chrome(S, cur):
 META = {}
 
 # Tamanho padrão de todos os botões em pílula (referência: filtros da Mídia). Fica num <style> próprio, depois do CSS de cada página, para valer em todas.
-BTNCSS = ".skip{position:absolute;left:16px;top:-80px;z-index:100;background:#fff;border:1px solid var(--pink);border-radius:999px;padding:8px 20px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;font:600 .875rem/1.2 Inter,sans-serif;color:var(--navy);text-decoration:none}.skip:focus{top:16px;outline:2px solid var(--pink);outline-offset:3px}section[id],article[id]{scroll-margin-top:80px}.pills a,.nx a,.idx a,.btn,.pd .ct button,.hv button,.mc .lk,.avl,.mf button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:8px 20px;font:600 .875rem/1.2 Inter,sans-serif}"
+BTNCSS = ".skip{position:absolute;left:16px;top:-80px;z-index:100;background:#fff;border:1px solid var(--pink);border-radius:999px;padding:8px 20px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;font:600 .875rem/1.2 Inter,sans-serif;color:var(--navy);text-decoration:none}.skip:focus{top:16px;outline:2px solid var(--pink);outline-offset:3px}section[id],article[id]{scroll-margin-top:80px}.pills.fx{position:fixed;top:0;left:0;right:0;margin:0;padding:10px max(16px,calc((100vw - 1048px)/2));transform:translateY(-110%);transition:transform .3s cubic-bezier(.22,1,.36,1);z-index:40}.pills.fx.show{transform:none}html[data-embed] .pills.fx{display:none}@media(max-width:700px){.pills.fx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pills.fx::-webkit-scrollbar{display:none}.pills.fx a{flex:none}}@media(prefers-reduced-motion:reduce){.pills.fx{transition:none}}.pills a,.nx a,.idx a,.btn,.pd .ct button,.hv button,.mc .lk,.avl,.mf button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:8px 20px;font:600 .875rem/1.2 Inter,sans-serif}"
 
-SXJS = "(function(){var N=document.querySelector('.pills.sx');if(!N||!('IntersectionObserver' in window))return;var A=[].slice.call(N.querySelectorAll('a')),S=A.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){A.forEach(function(a){if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}})},{rootMargin:'-30% 0px -60% 0px'});S.forEach(function(x){if(x)io.observe(x)})})()"
+SXJS = "(function(){var F=document.querySelector('.pills.fx'),X=document.querySelector('.bi');if(F&&X&&'IntersectionObserver' in window){new IntersectionObserver(function(es){var r=es[0].boundingClientRect;F.classList.toggle('show',!es[0].isIntersecting&&r.top<0)}).observe(X)}})();(function(){var N=document.querySelector('.pills.sx');if(!N||!('IntersectionObserver' in window))return;var A=[].slice.call(N.querySelectorAll('a')),S=A.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){A.forEach(function(a){if(a.getAttribute('href')==='#'+e.target.id){a.setAttribute('aria-current','true');if(N.scrollWidth>N.clientWidth)N.scrollTo({left:a.offsetLeft-16})}else a.removeAttribute('aria-current')})}})},{rootMargin:'-30% 0px -60% 0px'});S.forEach(function(x){if(x)io.observe(x)})})()"
 
 def shell(title, body):
     return (f'<!doctype html><html data-lang="en" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -509,7 +509,7 @@ def brands(data, S):
                    f'<details class="mr"><summary><span class="o">{t(P["seemore"])}</span><span class="c">{t(P["seeless"])}</span><i></i></summary>'
                    f'<div class="mb"><h3>{t(P["frames"])}</h3><ol class="sb">{fr}</ol><h3>{t(P["palette"])}</h3><div class="pl">{sw}</div>{tyb}{apb}</div></details></section>')
     more = f'<section class="bm"><h2>{t(P["more"])}</h2><p>{t(P["more2"])}</p></section>'
-    pn = secnav([(b['id'], [b['name'], b['name']]) for b in data['brands']])
+    pn = secnav([(b['id'], [b['name'], b['name']]) for b in data['brands']], ' fx')
     page = shell('Suelen Magalhães — Brand', head + menu + top + index + pn + scenes + more + foot)
     page = page.replace('</style>', BCSS + '</style>', 1).replace('<body>', '<body class="br">', 1)
     return page.replace('</body>', '<script>document.querySelectorAll("details.mr").forEach(d=>d.addEventListener("toggle",()=>{try{ping()}catch(e){}}))</script></body>', 1)
