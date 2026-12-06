@@ -90,8 +90,8 @@
    ]
   ],
   "browse": [
-   "Browse pages",
-   "Folhear páginas"
+   "Open pages",
+   "Abrir páginas"
   ],
   "close": [
    "Close",
@@ -170,6 +170,29 @@
   "tutorial": [
    "Browse the navigation tutorial",
    "Ver o tutorial de navegação"
+  ],
+  "nav": [
+   [
+    "process",
+    [
+     "Process",
+     "Processo"
+    ]
+   ],
+   [
+    "publications",
+    [
+     "Publications",
+     "Publicações"
+    ]
+   ],
+   [
+    "courses",
+    [
+     "Online courses",
+     "Cursos online"
+    ]
+   ]
   ]
  },
  "books": [
