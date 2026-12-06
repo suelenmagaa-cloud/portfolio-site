@@ -110,7 +110,7 @@ h3{font-size:1.2rem;margin:0 0 .4em;color:var(--ink)}.num{display:block;font:700
 .im img{position:relative;max-width:100%;max-height:340px;width:auto;height:auto;object-fit:contain;display:block;cursor:zoom-in}
 .ar{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--pink);background:#fff;color:var(--navy);font-size:1.7rem;line-height:1;cursor:pointer}.ar.l{left:0}.ar.r{right:0}
 .dots{display:flex;justify-content:center;gap:8px;margin-top:10px}.dots i{width:8px;height:8px;border-radius:99px;background:#e0d9ff;transition:.2s}.dots i.on{background:var(--pink);width:22px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:10px 16px;margin:0 -16px;border-bottom:1px solid #f0ecff}article{scroll-margin-top:56px}.pills a{border:1px solid var(--pink);border-radius:999px;padding:6px 20px;text-decoration:none;color:var(--navy);font-weight:600;font-size:.85rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:10px 16px;margin:0 -16px;border-bottom:1px solid #f0ecff}article{scroll-margin-top:56px}.pills a{border:1px solid var(--pink);border-radius:999px;padding:6px 20px;text-decoration:none;color:var(--navy);font-weight:600;font-size:.85rem}
 .pills a[aria-current]{background:linear-gradient(90deg,#1c1140 0%,#235070 62%,#f28db1 190%);background-origin:border-box;color:#fff;border-color:transparent}
 .shero{display:flex;justify-content:space-between;align-items:center;gap:40px;color:#fff;border-radius:0;padding:56px calc(50vw - 50%);margin:12px calc(50% - 50vw) 0;background:var(--hex),linear-gradient(90deg,#1c1140 0%,#235070 62%,#f28db1 190%)}
 .shero small{font-size:.85rem}.shero h1{font:700 clamp(2.8rem,7vw,4.8rem)/.98 Outfit,sans-serif;letter-spacing:-.04em;margin:.2em 0 0}
@@ -134,7 +134,7 @@ html[data-embed] .nx a[href='#top']{display:none}html[data-embed] .site:not(.she
 /* mobile: ajustes gerais */
 @media(max-width:700px){
 html[data-embed] main{padding-top:0}html[data-embed] .top{margin:0}
-.pills{flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 8px;margin:0 -16px}.pills a{flex:1 1 auto;text-align:center;padding:9px 12px!important;font-size:.82rem!important;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.pills{flex-wrap:wrap;justify-content:flex-start;gap:8px;padding:10px 16px;margin:0 -16px}.pills a{white-space:nowrap}
 .fl{flex-direction:column;align-items:center;gap:6px}
 .ft{padding:28px 8px}.btn{padding:10px 28px}
 html[data-embed=hero] .shero{height:auto!important;min-height:0!important;overflow:visible!important;padding:22px 20px!important;gap:22px}
@@ -208,9 +208,12 @@ def chrome(S, cur):
 
 META = {}
 
+# Tamanho padrão de todos os botões em pílula (referência: filtros da Mídia). Fica num <style> próprio, depois do CSS de cada página, para valer em todas.
+BTNCSS = ".pills a,.nx a,.idx a,.btn,.pd .ct button,.hv button,.mc .lk,.avl,.mf button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:8px 20px;font:600 .875rem/1.2 Inter,sans-serif}"
+
 def shell(title, body):
     return (f'<!doctype html><html data-lang="en" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{title}</title>{META.get("head", "")}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@500;700&display=swap"><style>{CSS}{CCSS}</style></head><body><main id="top">{body}</main><dialog><img alt=""></dialog><script>{JS}</script></body></html>')
+            f'<title>{title}</title>{META.get("head", "")}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@500;700&display=swap"><style>{CSS}{CCSS}</style><style>{BTNCSS}</style></head><body><main id="top">{body}</main><dialog><img alt=""></dialog><script>{JS}</script></body></html>')
 
 def pimg(k, alt=''):
     return f'<img loading="lazy" alt="{html.escape(alt)}" src="assets/{k}.webp">' if (R / 'assets' / f'{k}.webp').exists() else ''
