@@ -117,13 +117,6 @@
      "Em 2023, criei peças para a Rainbow Passage, ONG tocada por voluntários que ajuda pessoas trans nos Estados Unidos a se mudarem para um lugar seguro."
     ]
    ],
-   "link": [
-    [
-     "See the Rainbow Passage pieces",
-     "Ver as peças da Rainbow Passage"
-    ],
-    "media.html#rainbow-passage"
-   ],
    "shirts_label": [
     "T-shirts made for fundraising",
     "Camisetas feitas para arrecadar fundos"
@@ -178,7 +171,24 @@
       "Camiseta: amigos guardam-se aqui, com coração anatômico"
      ]
     ]
-   ]
+   ],
+   "buttons": {
+    "shirts": [
+     "T-shirts",
+     "Camisetas"
+    ],
+    "rainbow": [
+     "Rainbow Passage",
+     "Rainbow Passage"
+    ]
+   },
+   "rainbow": {
+    "media": "rainbow-passage",
+    "more": [
+     "See it in Media",
+     "Ver na Mídia"
+    ]
+   }
   }
  }
 }
