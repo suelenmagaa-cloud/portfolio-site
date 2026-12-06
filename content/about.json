@@ -97,6 +97,88 @@
   "menu_about": [
    "ABOUT & CONTACT",
    "SOBRE E CONTATO"
-  ]
+  ],
+  "volunteer": {
+   "k": [
+    "Volunteer work",
+    "Voluntariado"
+   ],
+   "h": [
+    "Design outside the job",
+    "Design fora do expediente"
+   ],
+   "body": [
+    [
+     "For 10 years I was a volunteer teacher for low-income preteens in a social assistance program. I created the support materials for the classes and T-shirts with the children's drawings to raise funds.",
+     "Por 10 anos, fui professora voluntária de pré-adolescentes de baixa renda em um trabalho de assistência social. Criei os materiais de apoio das aulas e camisetas com as ilustrações das crianças para arrecadar fundos."
+    ],
+    [
+     "In 2023, I designed pieces for Rainbow Passage, a volunteer-run non-profit that helps trans people in the United States move somewhere safe.",
+     "Em 2023, criei peças para a Rainbow Passage, ONG tocada por voluntários que ajuda pessoas trans nos Estados Unidos a se mudarem para um lugar seguro."
+    ]
+   ],
+   "link": [
+    [
+     "See the Rainbow Passage pieces",
+     "Ver as peças da Rainbow Passage"
+    ],
+    "media.html#rainbow-passage"
+   ],
+   "shirts_label": [
+    "T-shirts made for fundraising",
+    "Camisetas feitas para arrecadar fundos"
+   ],
+   "shirts": [
+    [
+     "shirt_paz",
+     [
+      "Peace & Love T-shirt with a grid of children's drawings",
+      "Camiseta Paz & Amor com grade de desenhos das crianças"
+     ]
+    ],
+    [
+     "shirt_felicidade",
+     [
+      "Navy T-shirt with children's drawings and words like happiness, peace and education",
+      "Camiseta azul-marinho com desenhos das crianças e palavras como felicidade, paz e educação"
+     ]
+    ],
+    [
+     "shirt_familia",
+     [
+      "T-shirt: friends are the family of the heart",
+      "Camiseta: amigos são a nossa família do coração"
+     ]
+    ],
+    [
+     "shirt_conecta",
+     [
+      "T-shirt: friendship connects hearts of all colors, shapes and sizes",
+      "Camiseta: amizade conecta corações de todas as cores, formas e tamanhos"
+     ]
+    ],
+    [
+     "shirt_arvore",
+     [
+      "T-shirt with a tree whose leaves carry values",
+      "Camiseta com árvore cujas folhas trazem valores"
+     ]
+    ],
+    [
+     "shirt_voar",
+     [
+      "T-shirt: friendship makes us fly, with a hot-air balloon",
+      "Camiseta: amizade nos faz voar, com balão"
+     ]
+    ],
+    [
+     "shirt_amigos",
+     [
+      "T-shirt: friends are kept here, with an anatomical heart",
+      "Camiseta: amigos guardam-se aqui, com coração anatômico"
+     ]
+    ]
+   ]
+  }
  }
 }

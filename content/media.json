@@ -251,6 +251,92 @@
    ]
   },
   {
+   "id": "rainbow-passage",
+   "kind": [
+    "Volunteer · Print & social",
+    "Voluntário · Impresso e social"
+   ],
+   "name": [
+    "Rainbow Passage",
+    "Rainbow Passage"
+   ],
+   "year": "2023",
+   "count": [
+    "2 flyers · folder · 5 posts",
+    "2 flyers · folder · 5 posts"
+   ],
+   "text": [
+    "Volunteer work for Rainbow Passage, a volunteer-run non-profit that helps trans and queer people leave hostile places in the United States and start over somewhere safe. The logo already existed; everything else I built from it: the flyer in two versions, the folder, the Instagram posts and the mockups. The train is a stock photo I edited by hand in Photoshop.",
+    "Trabalho voluntário para a Rainbow Passage, uma ONG tocada por voluntários que ajuda pessoas trans e queer a sair de lugares hostis nos Estados Unidos e recomeçar em um lugar seguro. O logo já existia; o resto eu montei a partir dele: o flyer em duas versões, o folder, os posts de Instagram e os mockups. O trem é uma imagem de banco que tratei à mão no Photoshop."
+   ],
+   "images": [
+    [
+     "rp_posts",
+     [
+      "Instagram posts mockup: phone with the feed and three square posts",
+      "Mockup dos posts de Instagram: celular com o feed e três posts quadrados"
+     ],
+     true
+    ],
+    [
+     "rp_flyer_mockup",
+     [
+      "Flyer mockup on a wall",
+      "Mockup do flyer na parede"
+     ]
+    ],
+    [
+     "rp_flyer_train",
+     [
+      "Flyer version with the edited train image",
+      "Versão do flyer com a imagem do trem tratada"
+     ]
+    ],
+    [
+     "rp_folder",
+     [
+      "Folder spread with mission, numbers and supporters",
+      "Folder aberto com missão, números e apoiadores"
+     ],
+     true
+    ],
+    [
+     "rp_post_trans",
+     [
+      "Post: Are you trans and in need of urgent help?",
+      "Post: Are you trans and in need of urgent help?"
+     ]
+    ],
+    [
+     "rp_post_who",
+     [
+      "Post: who we are and the mission",
+      "Post: quem somos e a missão"
+     ]
+    ],
+    [
+     "rp_post_numbers",
+     [
+      "Post with the organization's numbers",
+      "Post com os números da organização"
+     ]
+    ],
+    [
+     "rp_post_kofi",
+     [
+      "Post asking for support via Ko-fi and GoFundMe",
+      "Post pedindo apoio via Ko-fi e GoFundMe"
+     ]
+    ]
+   ],
+   "cat": "print",
+   "cover": "rp_posts",
+   "short": [
+    "Rainbow Passage",
+    "Rainbow Passage"
+   ]
+  },
+  {
    "id": "unifesp-videos",
    "kind": [
     "Video · Education",

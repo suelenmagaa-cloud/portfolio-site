@@ -681,11 +681,22 @@ def media(data, S, preview=False):
           'if(matchMedia("(max-width:700px)").matches&&!document.documentElement.dataset.embed){var c=document.getElementById(this.dataset.id);setTimeout(function(){c.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})},350)}})});'
           'F.forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.f;F.forEach(function(x){x.setAttribute("aria-pressed",x===b)});var first=null;'
           'S.forEach(function(li){var v=k==="all"||li.dataset.cat===k;li.hidden=!v;if(v&&!first)first=li});'
-          'var cur=S.filter(function(li){return li.classList.contains("on")&&!li.hidden})[0];pick((cur||first).querySelector("button").dataset.id)})})})()</script>')
+          'var cur=S.filter(function(li){return li.classList.contains("on")&&!li.hidden})[0];pick((cur||first).querySelector("button").dataset.id)})});'
+          'var h=decodeURIComponent(location.hash.slice(1));if(h&&C.some(function(c){return c.id===h}))pick(h)})()</script>')
     page = page.replace('</style>', BCSS + MCSS + '</style>', 1).replace('<body>', '<body class="md">', 1)
     return page.replace('</body>', js + '</body>', 1)
 
-ACSS = """body.ab{background:#fff}.ab .intro{display:none}.ab footer .ft{display:none}.ab footer .bandbar{display:none}.ab footer .fl a{display:none}.ab footer .fl{justify-content:center}
+ACSS = """.av{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(24px,5vw,64px);margin:80px 4px 0;padding-top:24px;border-top:3px solid;border-image:linear-gradient(90deg,#1c1140 0%,#235070 62%,#f28db1 190%) 1}
+.av small{display:inline-block;border:1px solid var(--pink);border-radius:999px;padding:4px 16px;font:600 .75rem Inter,sans-serif;letter-spacing:.06em;color:var(--navy)}
+.av h2{font:700 clamp(1.875rem,4vw,2.25rem)/1.05 Outfit,sans-serif;letter-spacing:-.03em;color:var(--ink);margin:12px 0 0;text-wrap:balance}
+.avb p{margin:0 0 16px;font-size:1.125rem;line-height:1.5;color:var(--navy);text-wrap:pretty}
+.avl{display:inline-flex;align-items:center;min-height:44px;padding:8px 24px;border:1px solid var(--pink);border-radius:999px;background:#fff;color:var(--navy);font:600 .875rem Inter,sans-serif;text-decoration:none;transition:background-color .3s cubic-bezier(.22,1,.36,1)}
+.avl:hover{background:var(--soft)}.avl:active{transform:translateY(1px)}.avl:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.avs{grid-column:1/-1;margin:8px 0 0}.avs figcaption{font:600 .75rem Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin:0 0 12px}
+.avs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.avs li{flex:0 0 calc((100% - 36px)/4)}
+.avs img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#fff}
+@media(max-width:700px){.av{grid-template-columns:minmax(0,1fr);margin-top:64px}.avs li{flex-basis:calc((100% - 12px)/2)}}
+body.ab{background:#fff}.ab .intro{display:none}.ab footer .ft{display:none}.ab footer .bandbar{display:none}.ab footer .fl a{display:none}.ab footer .fl{justify-content:center}
 .at{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px clamp(28px,6vw,72px);align-items:end;margin:44px 4px 0}
 .at small{display:inline-block;border:1px solid var(--pink);border-radius:999px;padding:3px 16px;font:600 .75rem Inter,sans-serif;letter-spacing:.06em;color:var(--navy)}
 .at h1{font:700 clamp(3.6rem,11vw,8.4rem)/.9 Outfit,sans-serif;letter-spacing:-.05em;color:var(--ink);margin:.12em 0 0}
@@ -722,14 +733,24 @@ def about(data, S):
           'LinkedIn': '<svg viewBox="0 0 24 24" aria-hidden="true" class="f"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.82-2 3.75-2 4 0 4.74 2.6 4.74 6V21h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4z"/></svg>'}
     lk = ''.join(f'<li><a href="{html.escape(u)}"' + (' target="_blank" rel="noopener"' if u.startswith('http') else '') + f'>{IC.get(a, "")}<b>{html.escape(a)}</b><span>{html.escape(b)}</span></a></li>' for a, b, u in P['links'])
     ct = (f'<section class="ac" id="contact"><div><small>{t(P["contact_k"])}</small><h2>{t(P["contact_h"])}</h2><p class="ct">{t(P["contact_t"])}</p><p class="pl">{t(P["place"])}</p></div><ul>{lk}</ul></section>')
-    page = shell('Suelen Magalhães — About & Contact', head + menu + top + f'<section class="as">{st}</section><section class="ab2">{body}</section>' + ct + foot)
+    vo = ''
+    V = P.get('volunteer')
+    if V:
+        vb = ''.join(f'<p>{t(x)}</p>' for x in V['body'])
+        vl = f'<a class="avl" href="{html.escape(V["link"][1])}">{t(V["link"][0])}</a>' if V.get('link') else ''
+        vs = ''.join(f'<li><img loading="lazy" src="assets/about/{k}.webp" alt="{html.escape(a[0])}" data-pt="{html.escape(a[1])}" width="900" height="900"></li>' for k, a in V.get('shirts', []))
+        vo = (f'<section class="av" id="volunteer"><div><small>{t(V["k"])}</small><h2>{t(V["h"])}</h2></div><div class="avb">{vb}{vl}</div>'
+              + (f'<figure class="avs"><figcaption>{t(V["shirts_label"])}</figcaption><ul>{vs}</ul></figure>' if vs else '') + '</section>')
+    page = shell('Suelen Magalhães — About & Contact', head + menu + top + f'<section class="as">{st}</section><section class="ab2">{body}</section>' + vo + ct + foot)
     page = page.replace('</style>', ACSS + '</style>', 1).replace('<body>', '<body class="ab">', 1)
     js = ('<script>(function(){var s=document.querySelector(".as");if(!s)return;var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;'
           'if(rm||!("IntersectionObserver" in window)){s.classList.add("nj");return}'
           'var ns=[].slice.call(s.querySelectorAll("[data-n]"));ns.forEach(function(e){e.textContent=e.dataset.pre+"0"+e.dataset.suf});'
           'function run(){s.classList.add("in");ns.forEach(function(e,i){var n=+e.dataset.n,t0=null,d=1400;function f(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/d),k=1-Math.pow(1-p,3);e.textContent=e.dataset.pre+Math.round(n*k)+e.dataset.suf;if(p<1)requestAnimationFrame(f)}setTimeout(function(){requestAnimationFrame(f)},i*120)})}'
           'var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();run()}},{threshold:.25});io.observe(s);'
-          'setTimeout(function(){if(!s.classList.contains("in")){try{io.disconnect()}catch(x){}run()}},6000)})()</script>')
+          'setTimeout(function(){if(!s.classList.contains("in")){try{io.disconnect()}catch(x){}run()}},6000)})();'
+          '(function(){var R=document.documentElement,I=[].slice.call(document.querySelectorAll(".avs img"));if(!I.length)return;I.forEach(function(i){i.dataset.en=i.alt});'
+          'function a(){var pt=R.dataset.lang==="pt";I.forEach(function(i){i.alt=pt?i.dataset.pt:i.dataset.en})}a();new MutationObserver(a).observe(R,{attributes:true,attributeFilter:["data-lang"]})})()</script>')
     return page.replace('</body>', js + '</body>', 1)
 
 IHJS = """(function(){var sc=document.currentScript.parentNode,cv=sc.querySelector('.ihc'),cx=cv.getContext('2d'),rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,N=[],W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),ptr=null,sig=[];
