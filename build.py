@@ -699,7 +699,7 @@ ACSS = """.av{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap
 .avc{margin:0 0 24px;font-size:1.25rem;line-height:1.5;color:var(--ink);text-wrap:pretty}.avb p{transition:font-size .3s cubic-bezier(.22,1,.36,1),opacity .3s cubic-bezier(.22,1,.36,1)}.av.op .avb p{font-size:.875rem;opacity:.8}
 .avs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.avs li{flex:0 0 calc((100% - 36px)/4)}
 .avs img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#fff}
-.avg{columns:3;column-gap:12px;margin:0 0 24px}.avg img{display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:12px;border:1px solid var(--line)}
+.avg{columns:3;column-gap:12px;margin:0}.avg img{display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:12px;border:1px solid var(--line)}
 .avl{display:inline-flex;align-items:center;min-height:44px;padding:8px 24px;border:1px solid var(--pink);border-radius:999px;background:#fff;color:var(--navy);font:600 .875rem Inter,sans-serif;text-decoration:none;transition:background-color .3s cubic-bezier(.22,1,.36,1)}
 .avl:hover{background:var(--soft)}.avl:active{transform:translateY(1px)}.avl:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.avx,.avp,.avp i,.avb p{transition:none;transform:none}}
@@ -754,7 +754,7 @@ def about(data, S):
         if RP:
             it = next(x for x in json.loads((R / 'content' / 'media.json').read_text('utf-8'))['items'] if x['id'] == RP['media'])
             pn['rainbow'] = (f'<p class="avc">{t(it["text"])}</p><div class="avg">' + ''.join(img(f'assets/media/{x[0]}.webp', x[1]) for x in it['images']) + '</div>'
-                             + f'<a class="avl" href="media.html#{html.escape(RP["media"])}">{t(RP["more"])}</a>')
+                             + (f'<a class="avl" href="media.html#{html.escape(RP["media"])}">{t(RP["more"])}</a>' if RP.get('more') else ''))
         bt = ''.join(f'<button type="button" class="avp" aria-expanded="false" aria-controls="vp-{k}">{t(V["buttons"][k])}<i aria-hidden="true"></i></button>' for k in pn)
         px = ''.join(f'<div class="avx" id="vp-{k}" hidden>{v}</div>' for k, v in pn.items())
         vo = (f'<section class="av" id="volunteer"><div class="avh"><small>{t(V["k"])}</small><h2>{t(V["h"])}</h2></div><div class="avb">{vb}</div><div class="avt">{bt}</div>{px}</section>')
