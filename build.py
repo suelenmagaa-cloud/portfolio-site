@@ -680,7 +680,7 @@ def media(data, S, preview=False):
             mv = f'<div class="mv">{t(P["draft"])}</div>'; lk = ''
         meta = ' · '.join(x for x in (html.escape(it.get('client', '')), it.get('year', ''), t(it['count']) if it.get('count') else '') if x)
         cards += (f'<li class="mc{" dr" if it.get("draft") else ""}{" on" if n == 0 else ""}" id="{it["id"]}" data-cat="{it.get("cat", "")}">{mv}<div><small>{t(it["kind"])}</small><h2>{t(it["name"])}</h2>'
-                  + (f'<p class="mm">{meta}</p>' if meta else '') + f'<p>{t(it["text"])}</p>{lk}' + (f'<p class="nt">{t(it["note"])}</p>' if it.get('note') else '') + '</div></li>')
+                  + (f'<p class="mm">{meta}</p>' if meta else '') + rich(it["text"]) + lk + (f'<p class="nt">{t(it["note"])}</p>' if it.get('note') else '') + '</div></li>')
     page = shell('Suelen Magalhães — Media', head + menu + top + nav + f'<ol class="ml" aria-live="polite">{cards}</ol>' + foot)
     js = ('<script>(function(){var dl=document.querySelector("body>dialog");if(!dl)return;var L=function(){return document.documentElement.dataset.lang||"en"};'
           'document.querySelectorAll(".mg button").forEach(function(b){b.addEventListener("click",function(){var i=b.querySelector("img"),d=dl.querySelector("img");d.src=i.src;d.alt=L()=="pt"?i.dataset.pt:i.alt;dl.showModal()})});'
@@ -710,7 +710,7 @@ ACSS = """.av{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap
 .avp:hover{background:var(--soft)}.avp:active{transform:translateY(1px)}.avp:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 .avp[aria-expanded=true]{background:linear-gradient(90deg,#1c1140 0%,#235070 62%,#f28db1 190%);border-color:transparent;color:#fff}.avp[aria-expanded=true] i{transform:rotate(45deg)}
 .avx{grid-column:1/-1;opacity:0;transform:translateY(8px);transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}.avx.in{opacity:1;transform:none}
-.avc{margin:0 0 24px;font-size:1.25rem;line-height:1.5;color:var(--ink);text-wrap:pretty}.avb p{transition:font-size .3s cubic-bezier(.22,1,.36,1),opacity .3s cubic-bezier(.22,1,.36,1)}.av.op .avb p{font-size:.875rem;opacity:.8}
+.avc p{margin:0 0 12px}.avc p:last-child{margin:0}.avc{margin:0 0 24px;font-size:1.25rem;line-height:1.5;color:var(--ink);text-wrap:pretty}.avb p{transition:font-size .3s cubic-bezier(.22,1,.36,1),opacity .3s cubic-bezier(.22,1,.36,1)}.av.op .avb p{font-size:.875rem;opacity:.8}
 .avs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.avs li{flex:0 0 calc((100% - 36px)/4)}
 .avs img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#fff}
 .avg{columns:3;column-gap:12px;margin:0}.avg img{display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:12px;border:1px solid var(--line)}
@@ -767,7 +767,7 @@ def about(data, S):
         RP = V.get('rainbow')
         if RP:
             it = next(x for x in json.loads((R / 'content' / 'media.json').read_text('utf-8'))['items'] if x['id'] == RP['media'])
-            pn['rainbow'] = (f'<p class="avc">{t(it["text"])}</p><div class="avg">' + ''.join(img(f'assets/media/{x[0]}.webp', x[1]) for x in it['images']) + '</div>'
+            pn['rainbow'] = (f'<div class="avc">{rich(it["text"])}</div><div class="avg">' + ''.join(img(f'assets/media/{x[0]}.webp', x[1]) for x in it['images']) + '</div>'
                              + (f'<a class="avl" href="media.html#{html.escape(RP["media"])}">{t(RP["more"])}</a>' if RP.get('more') else ''))
         bt = ''.join(f'<button type="button" class="avp" aria-expanded="false" aria-controls="vp-{k}">{t(V["buttons"][k])}<i aria-hidden="true"></i></button>' for k in pn)
         px = ''.join(f'<div class="avx" id="vp-{k}" hidden>{v}</div>' for k, v in pn.items())
